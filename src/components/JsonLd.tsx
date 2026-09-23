@@ -264,10 +264,14 @@ export function ServiceJsonLd({ services }: ServiceJsonLdProps) {
     description: service.description,
     serviceType: service.serviceType,
     provider,
-    areaServed: {
-      "@type": "Place",
-      name: "Worldwide"
-    },
+    // Remote work is worldwide, but the commercial intent sits in the DACH market
+    // the provider is actually based in — an unqualified "Worldwide" says neither.
+    areaServed: [
+      { "@type": "Country", name: "Austria" },
+      { "@type": "Country", name: "Germany" },
+      { "@type": "Country", name: "Switzerland" },
+      { "@type": "Place", name: "Worldwide" }
+    ],
     url: "https://gabsii.com/services"
   }));
 

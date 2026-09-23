@@ -16,11 +16,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { ThemeProvider } from "~/util/context/ThemeContext";
 import { piazzolla, suisseIntl } from "~/util/fonts/fonts";
 import { NextIntlClientProvider } from "next-intl";
-import { localeAlternates, localePath } from '@/lib/seo'
+import { localeAlternates, socialMetadata } from '@/lib/seo'
 import { routing } from '@/i18n/routing'
-
-/** og:locale needs a territory, which the bare next-intl locale codes don't carry. */
-const OG_LOCALES: Record<string, string> = { en: 'en_US', de: 'de_AT' };
 
 // Without this the locale segment has no known values, so every route below it
 // stays dynamic no matter what `setRequestLocale` says.
@@ -34,9 +31,6 @@ export async function generateMetadata(
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'Meta' });
 
-  const url = `https://gabsii.com${localePath(locale, '')}`;
-  const otherLocales = routing.locales.filter((l) => l !== locale);
-
   return {
     title: t('title'),
     description: t('description'),
@@ -48,23 +42,11 @@ export async function generateMetadata(
       index: true,
       follow: true,
     },
-    // Open Graph
-    openGraph: {
-      type: 'website',
+    ...socialMetadata(locale, '', {
       title: t('title'),
       description: t('description'),
-      siteName: 'Gabsii',
-      locale: t('ogLocale'),
-      alternateLocale: otherLocales.map((l) => OG_LOCALES[l]),
-      url,
-    },
-    // Twitter Card
-    twitter: {
-      card: 'summary_large_image',
-      title: t('title'),
-      description: t('shortDescription'),
-      creator: '@G4bsi',
-    },
+      twitterDescription: t('shortDescription'),
+    }),
   };
 }
 

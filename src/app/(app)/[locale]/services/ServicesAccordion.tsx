@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'motion/react'
+import { motion } from 'motion/react'
 import { Link } from '@/i18n/navigation'
 import { useTranslations } from 'next-intl'
 
@@ -41,66 +41,78 @@ export default function ServicesAccordion() {
     <ul className="w-full">
       {services.map((service, index) => {
         const isOpen = openId === service.id
+        const panelId = `service-panel-${service.id}`
         return (
           <li key={service.id} className="border-t-2 border-secondary last:border-b-2">
-            <button
-              className="w-full flex items-center justify-between py-6 lg:py-8 text-left group cursor-pointer"
-              onClick={() => setOpenId(isOpen ? null : service.id)}
-              aria-expanded={isOpen}
-            >
-              <div className="flex items-baseline gap-6">
-                <span className="font-suisse font-medium text-grey text-sm tabular-nums">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <span className="font-piazzolla font-light text-4xl lg:text-6xl group-hover:translate-x-2 transition-transform duration-300">
-                  {service.title}
-                </span>
-              </div>
-              <motion.span
-                className="font-suisse text-2xl ml-4 shrink-0 text-grey"
-                animate={{ rotate: isOpen ? 45 : 0 }}
-                transition={{ duration: 0.3, ease: 'easeInOut' }}
+            {/* The button carries the heading (ARIA accordion pattern): <h3> is flow
+                content and cannot live inside a <button>. */}
+            <h3>
+              <button
+                className="w-full flex items-center justify-between py-6 lg:py-8 text-left group cursor-pointer"
+                onClick={() => setOpenId(isOpen ? null : service.id)}
+                aria-expanded={isOpen}
+                aria-controls={panelId}
               >
-                +
-              </motion.span>
-            </button>
-
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  key="content"
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: 'auto', opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.4, ease: [0.04, 0.62, 0.23, 0.98] }}
-                  className="overflow-hidden"
+                <span className="flex items-baseline gap-6">
+                  <span className="font-suisse font-medium text-grey text-sm tabular-nums">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  {/* Whitespace-only nodes between flex items are not rendered, but they
+                      keep the heading from reading as "01Web Development" to a parser. */}
+                  {' '}
+                  <span className="font-piazzolla font-light text-4xl lg:text-6xl group-hover:translate-x-2 transition-transform duration-300">
+                    {service.title}
+                  </span>
+                </span>
+                {' '}
+                <motion.span
+                  aria-hidden="true"
+                  className="font-suisse text-2xl ml-4 shrink-0 text-grey"
+                  animate={{ rotate: isOpen ? 45 : 0 }}
+                  transition={{ duration: 0.3, ease: 'easeInOut' }}
                 >
-                  <div className="pb-8 lg:pb-12 pl-12 lg:pl-20 grid lg:grid-cols-2 gap-8 lg:gap-16">
-                    <p className="font-suisse font-light text-lg leading-relaxed">
-                      {service.description}
-                    </p>
-                    <div className="flex flex-col justify-between gap-8">
-                      <div className="flex flex-wrap gap-2">
-                        {service.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="font-suisse font-medium text-xs uppercase tracking-widest border border-secondary px-3 py-1"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                      <Link
-                        href="/contact"
-                        className="font-suisse font-medium text-sm uppercase tracking-widest hover:underline w-fit"
+                  +
+                </motion.span>
+              </button>
+            </h3>
+
+            {/* Kept mounted rather than swapped in by AnimatePresence: unmounting the
+                panel left every service description and stack tag out of the rendered
+                HTML, so the page shipped its offerings to crawlers as three bare
+                headings. `initial={false}` still opens from nothing on first paint. */}
+            <motion.div
+              id={panelId}
+              inert={!isOpen}
+              aria-hidden={!isOpen}
+              initial={false}
+              animate={{ height: isOpen ? 'auto' : 0, opacity: isOpen ? 1 : 0 }}
+              transition={{ duration: 0.4, ease: [0.04, 0.62, 0.23, 0.98] }}
+              className="overflow-hidden"
+            >
+              <div className="pb-8 lg:pb-12 pl-12 lg:pl-20 grid lg:grid-cols-2 gap-8 lg:gap-16">
+                <p className="font-suisse font-light text-lg leading-relaxed">
+                  {service.description}
+                </p>
+                <div className="flex flex-col justify-between gap-8">
+                  <div className="flex flex-wrap gap-2">
+                    {service.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="font-suisse font-medium text-xs uppercase tracking-widest border border-secondary px-3 py-1"
                       >
-                        {t('letsWorkTogether')} →
-                      </Link>
-                    </div>
+                        {tag}
+                      </span>
+                    ))}
                   </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+                  <Link
+                    href="/contact"
+                    className="font-suisse font-medium text-sm uppercase tracking-widest hover:underline w-fit"
+                  >
+                    {t('letsWorkTogether')} →
+                  </Link>
+                </div>
+              </div>
+            </motion.div>
           </li>
         )
       })}

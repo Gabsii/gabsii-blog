@@ -1,6 +1,6 @@
 {
   "Meta": {
-    "servicesTitle": "Built to Last",
+    "servicesTitle": "Services — Web Development & Technical Consulting | Gabsii",
     "servicesDescription": "Web development, creative direction, and freelance consulting from Gabsii — Austria-based full-stack developer building performant, memorable digital experiences.",
     "contactTitle": "Contact - Let's Work Together | Gabsii",
     "contactDescription": "Get in touch with Gabsii for web development projects, collaborations, or just to say hello. Austria-based freelancer specializing in full-stack development.",
@@ -12,8 +12,7 @@
     "privacyDescription": "Privacy policy for Gabsii - Digital Innovation & Web Solutions. Learn how your data is collected, used, and protected.",
     "title": "Gabsii - Digital Innovation & Web Solutions",
     "description": "Portfolio of an Austria-based freelancer specializing in advanced software development, full-stack solutions, and strategic SEO enhancements. Digital projects that help brands grow.",
-    "shortDescription": "Austria-based freelancer specializing in advanced software development and full-stack solutions.",
-    "ogLocale": "en_US"
+    "shortDescription": "Austria-based freelancer specializing in advanced software development and full-stack solutions."
   },
   "NotFound": {
     "title": "Page not found",

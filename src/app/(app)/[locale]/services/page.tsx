@@ -5,7 +5,7 @@ import Section from '@/components/Atoms/Section'
 import Button from '@/components/Atoms/Button'
 import ServicesAccordion from './ServicesAccordion'
 import { BreadcrumbJsonLd, ServiceJsonLd } from '@/components/JsonLd'
-import { localeAlternates } from '@/lib/seo'
+import { localeAlternates, socialMetadata } from '@/lib/seo'
 import { setRequestLocale } from 'next-intl/server'
 
 export async function generateMetadata(
@@ -18,16 +18,10 @@ export async function generateMetadata(
     title: tMeta('servicesTitle'),
     description: tMeta('servicesDescription'),
     alternates: localeAlternates(locale, '/services'),
-    openGraph: {
+    ...socialMetadata(locale, '/services', {
       title: tMeta('servicesTitle'),
       description: tMeta('servicesDescription'),
-      type: 'website',
-    },
-    twitter: {
-      card: 'summary',
-      title: tMeta('servicesTitle'),
-      description: tMeta('servicesDescription'),
-    },
+    }),
   };
 }
 

@@ -1,6 +1,6 @@
 {
   "Meta": {
-    "servicesTitle": "Gebaut, um zu bleiben",
+    "servicesTitle": "Leistungen — Webentwicklung & technische Beratung | Gabsii",
     "servicesDescription": "Webentwicklung, Creative Direction und freiberufliche Beratung von Gabsii — Full-Stack-Entwickler aus Österreich für performante, einprägsame digitale Erlebnisse.",
     "contactTitle": "Kontakt – Arbeiten wir zusammen | Gabsii",
     "contactDescription": "Kontakt zu Gabsii für Webentwicklungsprojekte, Kooperationen oder einfach zum Hallosagen. Freelancer aus Österreich, spezialisiert auf Full-Stack-Entwicklung.",
@@ -12,8 +12,7 @@
     "privacyDescription": "Datenschutzerklärung von Gabsii – Digitale Innovation & Web-Lösungen. Wie Ihre Daten erhoben, verwendet und geschützt werden.",
     "title": "Gabsii – Digitale Innovation & Web-Lösungen",
     "description": "Portfolio eines Freelancers aus Österreich – spezialisiert auf moderne Softwareentwicklung, Full-Stack-Lösungen und strategische SEO-Optimierung. Digitale Projekte, die Marken wachsen lassen.",
-    "shortDescription": "Freelancer aus Österreich – moderne Softwareentwicklung und Full-Stack-Lösungen.",
-    "ogLocale": "de_AT"
+    "shortDescription": "Freelancer aus Österreich – moderne Softwareentwicklung und Full-Stack-Lösungen."
   },
   "NotFound": {
     "title": "Seite nicht gefunden",
