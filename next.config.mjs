@@ -6,6 +6,17 @@ const withNextIntl = createNextIntlPlugin();
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
+    // Next 16 rejects local image URLs with a query string unless the exact
+    // query is listed here. Payload's S3 storage appends `?prefix=<env>/media/`
+    // (see the `prefix` in payload.config.ts), and a document keeps the prefix
+    // it was uploaded with, so both environments' values have to be allowed.
+    localPatterns: [
+      { pathname: '/**', search: '' },
+      ...['production', 'development'].map((env) => ({
+        pathname: '/api/media/file/**',
+        search: `?${new URLSearchParams({ prefix: `${env}/media/` })}`,
+      })),
+    ],
     dangerouslyAllowSVG: true,
     contentDispositionType: 'attachment',
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
