@@ -33,7 +33,8 @@ export default async function ProjectSlider() {
   }
 
   return (
-    <section className="bg-secondary text-primary" style={{ height: `${totalDocs * 100}vh` }} id="slider">
+    // The client wrapper sets the height: it depends on the animation timeline.
+    <section className="bg-secondary text-primary" id="slider">
       <ProjectSliderWrapper projects={projects} />
     </section>
   )

@@ -10,6 +10,8 @@ import {
   useSpring,
   useTransform,
   useReducedMotion,
+  easeOut,
+  easeInOut,
 } from 'motion/react';
 
 import type { Project, Media } from '~/payload-types';
@@ -44,7 +46,9 @@ export const ProjectSliderWrapper = ({ projects }: { projects: ProjectSliderWrap
   const scrollToSlide = (index: number) => {
     const el = targetRef.current;
     if (!el || prefersReducedMotion) return;
-    const top = el.getBoundingClientRect().top + window.scrollY + index * window.innerHeight;
+    // Slide i is fully expanded at step `i - 1 + EXPAND` (see the timeline below).
+    const step = index === 0 ? 0 : LEAD + index - 1 + EXPAND;
+    const top = el.getBoundingClientRect().top + window.scrollY + step * window.innerHeight;
     window.scrollTo({ top });
   };
 
@@ -62,18 +66,21 @@ export const ProjectSliderWrapper = ({ projects }: { projects: ProjectSliderWrap
   }
 
   return (
-    <div ref={targetRef} className="relative h-full">
+    <div ref={targetRef} className="relative" style={{ height: `${(scrollSteps(projects.length) + 1) * 100}vh` }}>
       <div className="sticky top-0 h-screen overflow-hidden">
-        {projects.map((project, i) => (
-          <ExpandingSlide
-            key={`${project.slug}-${i}`}
-            project={project}
-            index={i}
-            total={projects.length}
-            progress={smoothProgress}
-            onFocus={() => scrollToSlide(i)}
-          />
-        ))}
+        {/* `isolate` keeps the slides' z-indexes below the header and progress bar. */}
+        <div className="absolute inset-0 isolate">
+          {projects.map((project, i) => (
+            <ExpandingSlide
+              key={`${project.slug}-${i}`}
+              project={project}
+              index={i}
+              total={projects.length}
+              progress={smoothProgress}
+              onFocus={() => scrollToSlide(i)}
+            />
+          ))}
+        </div>
 
         <GalleryHeader total={projects.length} />
 
@@ -110,6 +117,35 @@ const GalleryHeader = ({ total }: { total: number }) => {
   );
 };
 
+/*
+ * Timeline, measured in "steps" (one step = one viewport of scrolling). The
+ * first LEAD steps are a rest on the first slide after the section pins; then
+ * slide i (i >= 1) owns step LEAD + i - 1 (written relative to that below):
+ *
+ *   [i-1, i-1+APPEAR]       a card grows out of the centre
+ *   [i-1+APPEAR, i-1+EXPAND] the card expands to fill the frame
+ *   [i-1+EXPAND, i]         hold: the slide rests full-screen, on its own
+ *
+ * At rest a slide is never overlapped: the next card only appears once the
+ * visitor scrolls on, and later slides stay fully clipped (invisible).
+ */
+const LEAD = 0.5;
+const APPEAR = 0.25;
+const EXPAND = 0.8;
+
+/** Scroll distance of the pinned frame, in viewports. */
+const scrollSteps = (total: number) => (total > 1 ? LEAD + total - 1 : 0);
+
+/** Vertical clip-path insets in %. The card sits a little above centre so it
+ * stays clear of the outgoing slide's title at the bottom. */
+const HIDDEN = { top: 43, bottom: 57 };
+const CARD = { top: 22, bottom: 36 };
+/** Half the card's width, sized from the viewport so the card keeps a
+ * sensible shape on phones as well as wide screens. */
+const CARD_HALF_WIDTH = 'min(34vw, 22vh)';
+
+const lerp = (from: number, to: number, t: number) => from + (to - from) * t;
+
 const ExpandingSlide = ({
   project,
   index,
@@ -123,57 +159,75 @@ const ExpandingSlide = ({
   progress: MotionValue<number>;
   onFocus: () => void;
 }) => {
-  const steps = Math.max(total - 1, 1);
+  const steps = Math.max(scrollSteps(total), 1);
+  const isFirst = index === 0;
   const isLast = index === total - 1;
-  // Slide i expands during [(i-1)/steps, i/steps]; the first slide is already full.
-  const start = index === 0 ? -1 : (index - 1) / steps;
-  const end = index === 0 ? 0 : index / steps;
-  // Once the next slide starts covering it, this one recedes slightly.
-  const coverEnd = Math.min((index + 1) / steps, 1);
 
-  // Small centred card -> full frame. Clip-path also clips hit-testing, so
-  // clicks outside the card fall through to the slide beneath.
-  const inset = useTransform(progress, [start, end], [32, 0], { clamp: true });
-  const radius = useTransform(progress, [start, end], [16, 0], { clamp: true });
-  const clipPath = useTransform(
-    [inset, radius] as MotionValue<number>[],
-    ([i, r]: number[]) => `inset(${i}% ${i * 1.1}% ${i}% ${i * 1.1}% round ${r}px)`
-  );
+  // Convert step positions to scroll progress (0..1).
+  const at = (step: number) => (LEAD + step) / steps;
+  const appearStart = at(index - 1);
+  const expandStart = at(index - 1 + APPEAR);
+  const expandEnd = at(index - 1 + EXPAND);
+  // This slide is covered while the next one expands.
+  const coverStart = at(index);
+  const coverEnd = at(index + EXPAND);
 
-  // Image counter-zooms while the card grows, giving a subtle parallax.
-  const imageScale = useTransform(progress, [start, end], [1.35, 1], { clamp: true });
+  // `appear` grows the card from a point to card size; `remaining`
+  // then shrinks every inset to zero as it expands to the full frame.
+  const appear = useTransform(progress, [appearStart, expandStart], [0, 1], { ease: easeOut });
+  const remaining = useTransform(progress, [expandStart, expandEnd], [1, 0], { ease: easeInOut });
+  // Clip-path also clips hit-testing, so clicks outside the card fall through
+  // to the slide beneath.
+  const clipPath = useTransform([appear, remaining] as MotionValue<number>[], ([a, f]: number[]) => {
+    const top = lerp(HIDDEN.top, CARD.top, a) * f;
+    const bottom = lerp(HIDDEN.bottom, CARD.bottom, a) * f;
+    const x = `calc((50% - ${CARD_HALF_WIDTH} * ${a}) * ${f})`;
+    return `inset(${top}% ${x} ${bottom}% ${x} round ${20 * f}px)`;
+  });
 
-  // Title rises in during the last part of the expansion.
-  const titleStart = start + (end - start) * 0.55;
-  const titleOpacity = useTransform(progress, [titleStart, end], [0, 1], { clamp: true });
-  const titleY = useTransform(progress, [titleStart, end], [40, 0], { clamp: true });
+  // The image settles from a zoomed-in crop as the card grows.
+  const imageScale = useTransform(progress, [appearStart, expandEnd], [1.3, 1], { ease: easeInOut });
 
-  // Covered slide darkens and shrinks a touch.
-  const coverScale = useTransform(progress, [end, coverEnd], [1, 0.92], { clamp: true });
-  const coverDim = useTransform(progress, [end, coverEnd], [0, 0.5], { clamp: true });
+  // Only one title is ever readable: it rises in over the last part of this
+  // slide's expansion and fades out as soon as the next card starts growing.
+  const titleIn = at(index - 1 + EXPAND * 0.7);
+  const titleOut = at(index + EXPAND * 0.25);
+  const titleInput = [
+    ...(isFirst ? [] : [titleIn, expandEnd]),
+    ...(isLast ? [] : [coverStart, titleOut]),
+  ];
+  const titleOutput = [...(isFirst ? [] : [0, 1]), ...(isLast ? [] : [1, 0])];
+  const titleOpacity = useTransform(progress, titleInput, titleOutput);
+  const titleY = useTransform(progress, isFirst ? [0, 1] : [titleIn, expandEnd], isFirst ? [0, 0] : [40, 0]);
+
+  // Covered slide darkens so the incoming card reads clearly. No scaling:
+  // shrinking it would expose the frame's edges.
+  const coverDim = useTransform(progress, [coverStart, coverEnd], [0, 0.55]);
 
   return (
     <motion.div
-      className="absolute inset-0 will-change-[clip-path]"
-      style={{ zIndex: index + 1, clipPath: index === 0 ? undefined : clipPath }}
+      className="absolute inset-0"
+      style={{
+        zIndex: index + 1,
+        clipPath: isFirst ? undefined : clipPath,
+        willChange: isFirst ? undefined : 'clip-path',
+      }}
     >
-      <motion.div className="absolute inset-0" style={isLast ? undefined : { scale: coverScale }}>
-        <ProjectSlide
-          project={project}
-          index={index}
-          total={total}
-          imageScale={imageScale}
-          titleStyle={index === 0 ? undefined : { opacity: titleOpacity, y: titleY }}
-          onFocus={onFocus}
+      <ProjectSlide
+        project={project}
+        index={index}
+        total={total}
+        imageScale={isFirst ? undefined : imageScale}
+        titleStyle={total > 1 ? { opacity: titleOpacity, y: titleY } : undefined}
+        onFocus={onFocus}
+      />
+      {!isLast && (
+        <motion.div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 z-30 bg-black"
+          style={{ opacity: coverDim }}
         />
-        {!isLast && (
-          <motion.div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 z-30 bg-black"
-            style={{ opacity: coverDim }}
-          />
-        )}
-      </motion.div>
+      )}
     </motion.div>
   );
 };
