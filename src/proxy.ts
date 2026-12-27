@@ -52,7 +52,7 @@ function advertiseMarkdown(
   return response
 }
 
-export default function middleware(request: NextRequest): NextResponse {
+export default function proxy(request: NextRequest): NextResponse {
   const isReadRequest = request.method === 'GET' || request.method === 'HEAD'
   const { locale, path } = splitLocale(request.nextUrl.pathname)
   const negotiable = isReadRequest && hasMarkdownRepresentation(path)
@@ -70,7 +70,7 @@ export default function middleware(request: NextRequest): NextResponse {
   return negotiable ? advertiseMarkdown(response, locale, path) : response
 }
 
-// see https://next-intl-docs.vercel.app/docs/routing/middleware
+// see https://next-intl.dev/docs/routing/middleware (Next 16: middleware.ts -> proxy.ts)
 export const config = {
   matcher: [
     // Match all pathnames except for

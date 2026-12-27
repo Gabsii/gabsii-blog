@@ -6,7 +6,7 @@ import { globalCacheTag } from "../lib/globals";
 
 const revalidateNow: GlobalAfterChangeHook = ({ doc, req: { payload } }) => {
   payload.logger.info(`Revalidating now`)
-  revalidateTag(globalCacheTag('now'))
+  revalidateTag(globalCacheTag('now'), { expire: 0 })
 
   return doc
 }

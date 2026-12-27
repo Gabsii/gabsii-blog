@@ -10,7 +10,7 @@ import { estimateTokenCount } from '@/lib/markdown/tokens'
 /**
  * Serves the markdown representation of a page.
  *
- * Requests normally arrive here as an internal rewrite from `src/middleware.ts`
+ * Requests normally arrive here as an internal rewrite from `src/proxy.ts`
  * when `Accept: text/markdown` wins content negotiation, so the browser-visible
  * URL stays the HTML one. The path is also directly addressable
  * (`/md/<locale>/<path>`) so agents can link to a stable markdown URL.

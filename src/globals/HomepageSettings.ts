@@ -5,7 +5,7 @@ import { GlobalAfterChangeHook, GlobalConfig } from "payload";
 
 const revalidateHeader: GlobalAfterChangeHook = ({ doc, req: { payload } }) => {
   payload.logger.info(`Revalidating header`)
-  revalidateTag(globalCacheTag('homepage-settings'))
+  revalidateTag(globalCacheTag('homepage-settings'), { expire: 0 })
 
   return doc
 }
