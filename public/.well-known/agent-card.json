@@ -1,11 +1,11 @@
 {
   "name": "Gabsii",
-  "description": "Portfolio and writing of Lukas Gabsi, a freelance full-stack developer based in Vorarlberg, Austria. This domain publishes human-readable content for agents to read and cite. It does not host an interactive agent service.",
+  "description": "Portfolio and writing of Lukas Gabsi, a certified Spryker and fullstack freelance developer (PHP, Symfony, React, Next.js, TypeScript) based in Austria. This domain publishes human-readable content for agents to read and cite. It does not host an interactive agent service.",
   "version": "1.0.0",
   "url": "https://gabsii.com",
   "documentationUrl": "https://gabsii.com/services",
   "provider": {
-    "organization": "Gabsii – Digital Innovation & Web Solutions",
+    "organization": "Gabsii Digital System GmbH",
     "url": "https://gabsii.com",
     "contact": "mailto:hello@gabsii.com"
   },
@@ -43,8 +43,14 @@
       "mediaType": "text/html"
     },
     {
+      "name": "Spryker Freelancer",
+      "description": "Spryker developer profile: services, stack, AI-assisted workflow, availability and FAQ for recruiters.",
+      "url": "https://gabsii.com/spryker-freelancer",
+      "mediaType": "text/html"
+    },
+    {
       "name": "Now",
-      "description": "Current focus, availability and what is being worked on.",
+      "description": "Current focus and what is being worked on.",
       "url": "https://gabsii.com/now",
       "mediaType": "text/html"
     },

@@ -2,27 +2,17 @@ import config from '@payload-config'
 import { getTranslations } from 'next-intl/server'
 import { getPayload, type TypedLocale } from 'payload'
 
-import { getCachedGlobal } from '@/lib/globals'
+import { getAvailability } from '@/lib/availability'
 
 import { joinSections, type MarkdownDocument } from '../document'
 import { canonicalPath, type MarkdownLocale } from '../routes'
 import { SITE_URL } from '../site'
 
-const DESCRIPTION =
-  'Portfolio of Lukas Gabsi (Gabsii), an Austria-based freelance full-stack developer building performant, memorable digital experiences.'
 
 async function availabilityLine(locale: MarkdownLocale, prefix: string): Promise<string | null> {
-  try {
-    const settings = await getCachedGlobal('homepage-settings', 1, locale as TypedLocale)()
-    const availability = settings.availability?.trim()
+  const { text } = await getAvailability(locale)
 
-    return availability ? `**${prefix.trim()}** ${availability}` : null
-  } catch (error) {
-    // The homepage degrades gracefully without this global; markdown does too.
-    console.error('[markdown/home] Failed to fetch homepage-settings:', error)
-
-    return null
-  }
+  return text ? `**${prefix.trim()}** ${text}` : null
 }
 
 async function projectIndex(locale: MarkdownLocale): Promise<string> {
@@ -76,6 +66,7 @@ async function pageIndex(locale: MarkdownLocale): Promise<string> {
 
   const pages: [string, string][] = [
     [general('services'), 'services'],
+    [general('sprykerFreelancer'), 'spryker-freelancer'],
     [general('now'), 'now'],
     [general('contact'), 'contact'],
     [footer('imprint'), 'imprint'],
@@ -88,7 +79,10 @@ async function pageIndex(locale: MarkdownLocale): Promise<string> {
 }
 
 export async function buildHomeDocument(locale: MarkdownLocale): Promise<MarkdownDocument> {
-  const t = await getTranslations({ locale, namespace: 'Hero' })
+  const [t, meta] = await Promise.all([
+    getTranslations({ locale, namespace: 'Hero' }),
+    getTranslations({ locale, namespace: 'Meta' }),
+  ])
 
   // The homepage renders this sentence as styled fragments; reassemble it as prose.
   const intro = `Gabsii ${t('isA')}${t('creativeFreelanceDeveloper')}${t('building')}${t('memorable')} ${t('and')} ${t('performant')} ${t('virtualExperiences')}.`
@@ -101,8 +95,8 @@ export async function buildHomeDocument(locale: MarkdownLocale): Promise<Markdow
   ])
 
   return {
-    title: 'Gabsii — Digital Innovation & Web Solutions',
-    description: DESCRIPTION,
+    title: meta('title'),
+    description: (await getTranslations({ locale, namespace: 'Meta' }))('description'),
     path: canonicalPath(locale, ''),
     locale,
     body: joinSections(intro.replace(/\s+/g, ' ').trim(), availability, pages, projects, posts),

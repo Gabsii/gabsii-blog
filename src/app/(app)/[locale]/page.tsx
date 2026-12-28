@@ -4,14 +4,14 @@ import ContactForm from "@/components/ContactForm/ContactForm";
 import { VelocityScroll } from "@/components/Marquee/Marquee";
 import NewsOverview from "@/components/NewsOverview/NewsOverview";
 import ProjectSlider from "@/components/ProjectSlider/ProjectSlider";
+import ProfileFacts from "@/components/ProfileFacts/ProfileFacts";
 import ScrollIndicator from "@/components/ScrollIndicator/ScrollIndicator";
 
 import HoverablePopoverEmoji from "@/app/(app)/[locale]/components/HoverablePopupEmoji";
 import TimeDisplay from "@/components/TimeDisplay/TimeDisplay";
 
-import { getCachedGlobal } from "@/lib/globals";
+import { getAvailability } from "@/lib/availability";
 import { getLocale, getTranslations } from "next-intl/server";
-import { TypedLocale } from "payload";
 import { setRequestLocale } from 'next-intl/server'
 
 // Loading fallbacks for Suspense boundaries
@@ -38,6 +38,7 @@ export default async function Home(
   return (
     <>
       <Hero />
+      <ProfileFacts linkToProfile />
       <Suspense fallback={<ProjectSliderFallback label={t('loadingProjects')} />}>
         <ProjectSlider />
       </Suspense>
@@ -59,26 +60,11 @@ const Hero = async () => {
     getTranslations('Hero')
   ]);
 
-  let availability = '';
-  let availabilityIcon = '';
-
-  try {
-    const homepageSettings = await getCachedGlobal('homepage-settings', 1, locale as TypedLocale)();
-    availability = homepageSettings.availability ?? '';
-    availabilityIcon = homepageSettings.availabilityIcon ?? '';
-  } catch (error) {
-    console.error('[Hero] Failed to fetch homepage-settings:', {
-      error: error instanceof Error ? error.message : error,
-      stack: error instanceof Error ? error.stack : undefined,
-      locale,
-    });
-    // Continue rendering with empty values
-  }
+  const { text: availability, icon: availabilityIcon } = await getAvailability(locale);
 
   return (
   <section className="relative h-screen">
-    {/* SEO: Visually hidden H1 for accessibility and search engines */}
-    <h1 className="sr-only">Gabsii - Creative Freelance Developer building memorable and performant virtual experiences</h1>
+    <h1 className="sr-only">{t('h1')}</h1>
     <div className="absolute top-8 right-8 lg:right-24">
       <TimeDisplay />
     </div>

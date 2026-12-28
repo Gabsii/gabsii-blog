@@ -61,6 +61,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '', changeFrequency: 'yearly', priority: 1 },
     { path: '/now', changeFrequency: 'weekly', priority: 0.8 },
     { path: '/services', changeFrequency: 'monthly', priority: 0.9 },
+    { path: '/spryker-freelancer', changeFrequency: 'monthly', priority: 0.9 },
     { path: '/contact', changeFrequency: 'yearly', priority: 0.9 },
     { path: '/imprint', changeFrequency: 'yearly', priority: 0.3 },
     { path: '/privacy', changeFrequency: 'yearly', priority: 0.3 },

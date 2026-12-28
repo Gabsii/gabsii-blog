@@ -15,7 +15,7 @@ export const DEFAULT_LOCALE: MarkdownLocale = 'en'
 export const MARKDOWN_ROUTE_PREFIX = '/md'
 
 /** Locale-independent paths that have a hand-written markdown representation. */
-const STATIC_PAGES = new Set(['', 'now', 'services', 'contact', 'imprint', 'privacy'])
+const STATIC_PAGES = new Set(['', 'now', 'services', 'spryker-freelancer', 'contact', 'imprint', 'privacy'])
 
 /** Collections served as `/<collection>/<slug>`. */
 const COLLECTION_PAGES = new Set(['posts', 'projects'])

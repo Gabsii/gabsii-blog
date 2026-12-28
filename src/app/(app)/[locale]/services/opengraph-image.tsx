@@ -5,5 +5,5 @@ export const size = OG_SIZE
 export const contentType = OG_CONTENT_TYPE
 
 export default async function Image() {
-  return renderOgImage('Web Development & Technical Consulting')
+  return renderOgImage('Full-Stack Development, AI Workflows and Consulting Services')
 }

@@ -16,7 +16,7 @@ User-Agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 Disallow: /admin/
+# /_next/ must stay crawlable: it serves the CSS and JS Googlebot needs to render pages.
 Disallow: /api/
-Disallow: /_next/
 
 Sitemap: https://gabsii.com/sitemap.xml

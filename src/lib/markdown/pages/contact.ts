@@ -4,15 +4,13 @@ import { joinSections, type MarkdownDocument } from '../document'
 import { canonicalPath, type MarkdownLocale } from '../routes'
 import { SITE_URL } from '../site'
 
-const DESCRIPTION =
-  'Get in touch with Gabsii for web development projects, collaborations, or just to say hello.'
 
 export async function buildContactDocument(locale: MarkdownLocale): Promise<MarkdownDocument> {
   const t = await getTranslations({ locale, namespace: 'Contact' })
 
   return {
     title: t('interestedInWorking'),
-    description: DESCRIPTION,
+    description: (await getTranslations({ locale, namespace: 'Meta' }))('contactDescription'),
     path: canonicalPath(locale, 'contact'),
     locale,
     body: joinSections(

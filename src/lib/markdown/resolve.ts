@@ -7,12 +7,14 @@ import { buildPostDocument } from './pages/post'
 import { buildPrivacyDocument } from './pages/privacy'
 import { buildProjectDocument } from './pages/project'
 import { buildServicesDocument } from './pages/services'
+import { buildSprykerDocument } from './pages/spryker'
 import type { MarkdownLocale } from './routes'
 
 const STATIC_BUILDERS: Record<string, (locale: MarkdownLocale) => Promise<MarkdownDocument>> = {
   '': buildHomeDocument,
   now: buildNowDocument,
   services: buildServicesDocument,
+  'spryker-freelancer': buildSprykerDocument,
   contact: buildContactDocument,
   imprint: buildImprintDocument,
   privacy: buildPrivacyDocument,

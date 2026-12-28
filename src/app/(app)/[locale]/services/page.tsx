@@ -1,12 +1,12 @@
 import { getTranslations } from 'next-intl/server'
 import type { Metadata } from 'next'
-import { Link } from '@/i18n/navigation'
 import Section from '@/components/Atoms/Section'
-import Button from '@/components/Atoms/Button'
+import CtaBand from '@/components/CtaBand/CtaBand'
 import ServicesAccordion from './ServicesAccordion'
 import { BreadcrumbJsonLd, ServiceJsonLd } from '@/components/JsonLd'
 import { localeAlternates, socialMetadata } from '@/lib/seo'
 import { setRequestLocale } from 'next-intl/server'
+import { getAvailability } from '@/lib/availability'
 
 export async function generateMetadata(
   { params }: { params: Promise<{ locale: string }> },
@@ -31,7 +31,13 @@ export default async function Services(
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const t = await getTranslations('Services')
+  const [t, { text: availability }] = await Promise.all([
+    getTranslations('Services'),
+    getAvailability(locale),
+  ])
+  const ctaSubheadline = availability
+    ? t('ctaSubheadline', { availability })
+    : t('ctaSubheadlineWithoutAvailability')
 
   const processSteps = [
     { number: '01', title: t('step1Title'), description: t('step1Description') },
@@ -44,17 +50,22 @@ export default async function Services(
     {
       name: t('service1Title'),
       description: t('service1Description'),
-      serviceType: 'Web Development',
+      serviceType: 'Spryker Development',
     },
     {
-      name: t('service2Title'),
-      description: t('service2Description'),
-      serviceType: 'Creative Direction',
+      name: t('service4Title'),
+      description: t('service4Description'),
+      serviceType: 'Web Development',
     },
     {
       name: t('service3Title'),
       description: t('service3Description'),
       serviceType: 'Consulting',
+    },
+    {
+      name: t('service2Title'),
+      description: t('service2Description'),
+      serviceType: 'Creative Direction',
     },
   ]
 
@@ -132,26 +143,7 @@ export default async function Services(
         </div>
       </Section>
 
-      {/* CTA */}
-      <section className="bg-secondary text-primary">
-        <Section as="div" className="py-16 lg:py-32 flex flex-col lg:flex-row lg:items-end justify-between gap-12">
-          <div>
-            <h2 className="font-piazzolla font-light text-5xl lg:text-8xl leading-none mb-6">
-              {t('ctaHeadline')}
-            </h2>
-            <p className="font-suisse font-light text-lg text-primary/70 max-w-xl leading-relaxed">
-              {t('ctaSubheadline')}
-            </p>
-          </div>
-          <div className="shrink-0 w-full lg:w-64">
-            <Link href="/contact">
-              <Button as="span" isInverted>
-                {t('ctaButton')} →
-              </Button>
-            </Link>
-          </div>
-        </Section>
-      </section>
+      <CtaBand headline={t('ctaHeadline')} text={ctaSubheadline} cta={t('ctaButton')} />
     </>
   )
 }

@@ -1,3 +1,4 @@
+import { getTranslations } from 'next-intl/server'
 import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical'
 import type { TypedLocale } from 'payload'
 
@@ -7,7 +8,6 @@ import { joinSections, type MarkdownDocument } from '../document'
 import { lexicalToMarkdown } from '../lexical'
 import { canonicalPath, type MarkdownLocale } from '../routes'
 
-const DESCRIPTION = "What Gabsii is currently working on, learning and exploring."
 
 export async function buildNowDocument(locale: MarkdownLocale): Promise<MarkdownDocument> {
   const { content, updatedAt } = (await getCachedGlobal('now', 1, locale as TypedLocale)()) as {
@@ -17,7 +17,7 @@ export async function buildNowDocument(locale: MarkdownLocale): Promise<Markdown
 
   return {
     title: 'Now',
-    description: DESCRIPTION,
+    description: (await getTranslations({ locale, namespace: 'Meta' }))('nowDescription'),
     path: canonicalPath(locale, 'now'),
     locale,
     updatedAt,

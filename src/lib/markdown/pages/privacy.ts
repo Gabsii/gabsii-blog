@@ -4,8 +4,6 @@ import type { MarkdownDocument } from '../document'
 import { htmlToMarkdown } from '../html-to-markdown'
 import { canonicalPath, type MarkdownLocale } from '../routes'
 
-const DESCRIPTION =
-  'Privacy policy for Gabsii — how your data is collected, used, and protected.'
 
 export async function buildPrivacyDocument(locale: MarkdownLocale): Promise<MarkdownDocument> {
   const t = await getTranslations({ locale, namespace: 'Privacy' })
@@ -19,7 +17,7 @@ export async function buildPrivacyDocument(locale: MarkdownLocale): Promise<Mark
 
   return {
     title,
-    description: DESCRIPTION,
+    description: (await getTranslations({ locale, namespace: 'Meta' }))('privacyDescription'),
     path: canonicalPath(locale, 'privacy'),
     locale,
     body,

@@ -1,11 +1,13 @@
 import { getTranslations } from 'next-intl/server'
 
+import { getAvailability } from '@/lib/availability'
+
 import { joinSections, type MarkdownDocument } from '../document'
 import { canonicalPath, type MarkdownLocale } from '../routes'
 import { SITE_URL } from '../site'
 
-const DESCRIPTION =
-  'Web development, creative direction, and freelance consulting from Gabsii — Austria-based full-stack developer building performant, memorable digital experiences.'
+/** Matches the accordion order. */
+const SERVICE_ORDER = [1, 4, 3, 2]
 
 type Translator = Awaited<ReturnType<typeof getTranslations>>
 
@@ -16,9 +18,12 @@ function tags(t: Translator, key: string): string[] {
 }
 
 export async function buildServicesDocument(locale: MarkdownLocale): Promise<MarkdownDocument> {
-  const t = await getTranslations({ locale, namespace: 'Services' })
+  const [t, { text: availability }] = await Promise.all([
+    getTranslations({ locale, namespace: 'Services' }),
+    getAvailability(locale),
+  ])
 
-  const services = [1, 2, 3].map((index) => {
+  const services = SERVICE_ORDER.map((index) => {
     const serviceTags = tags(t, `service${index}Tags`)
 
     return joinSections(
@@ -34,7 +39,7 @@ export async function buildServicesDocument(locale: MarkdownLocale): Promise<Mar
 
   return {
     title: t('heroHeadline'),
-    description: DESCRIPTION,
+    description: (await getTranslations({ locale, namespace: 'Meta' }))('servicesDescription'),
     path: canonicalPath(locale, 'services'),
     locale,
     body: joinSections(
@@ -48,7 +53,7 @@ export async function buildServicesDocument(locale: MarkdownLocale): Promise<Mar
       // The translated author string already carries its own em dash.
       `> ${t('testimonialQuote')}\n>\n> ${t('testimonialAuthor').replace(/^[—–-]\s*/, '— ')}`,
       `## ${t('ctaHeadline')}`,
-      t('ctaSubheadline'),
+      availability ? t('ctaSubheadline', { availability }) : t('ctaSubheadlineWithoutAvailability'),
       `[${t('ctaButton')}](${SITE_URL}${canonicalPath(locale, 'contact')})`,
     ),
   }

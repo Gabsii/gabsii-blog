@@ -10,6 +10,7 @@ type Service = {
   title: string
   description: string
   tags: string[]
+  detail?: { href: string; label: string }
 }
 
 export default function ServicesAccordion() {
@@ -18,22 +19,29 @@ export default function ServicesAccordion() {
 
   const services: Service[] = [
     {
-      id: 'web-development',
+      id: 'spryker-php',
       title: t('service1Title'),
       description: t('service1Description'),
       tags: t.raw('service1Tags') as string[],
+      detail: { href: '/spryker-freelancer', label: t('sprykerLink') },
     },
     {
-      id: 'creative-direction',
-      title: t('service2Title'),
-      description: t('service2Description'),
-      tags: t.raw('service2Tags') as string[],
+      id: 'headless-nextjs',
+      title: t('service4Title'),
+      description: t('service4Description'),
+      tags: t.raw('service4Tags') as string[],
     },
     {
       id: 'consulting',
       title: t('service3Title'),
       description: t('service3Description'),
       tags: t.raw('service3Tags') as string[],
+    },
+    {
+      id: 'creative-direction',
+      title: t('service2Title'),
+      description: t('service2Description'),
+      tags: t.raw('service2Tags') as string[],
     },
   ]
 
@@ -104,12 +112,22 @@ export default function ServicesAccordion() {
                       </span>
                     ))}
                   </div>
-                  <Link
-                    href="/contact"
-                    className="font-suisse font-medium text-sm uppercase tracking-widest hover:underline w-fit"
-                  >
-                    {t('letsWorkTogether')} →
-                  </Link>
+                  <div className="flex flex-wrap gap-x-8 gap-y-4">
+                    {service.detail && (
+                      <Link
+                        href={service.detail.href}
+                        className="font-suisse font-medium text-sm uppercase tracking-widest hover:underline w-fit"
+                      >
+                        {service.detail.label} →
+                      </Link>
+                    )}
+                    <Link
+                      href="/contact"
+                      className="font-suisse font-medium text-sm uppercase tracking-widest hover:underline w-fit"
+                    >
+                      {t('letsWorkTogether')} →
+                    </Link>
+                  </div>
                 </div>
               </div>
             </motion.div>

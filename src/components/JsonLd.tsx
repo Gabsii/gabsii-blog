@@ -3,54 +3,101 @@
  * These components inject schema.org structured data into the page.
  */
 
-// ─── Person ──────────────────────────────────────────────────────────────────
+import { SAME_AS } from "@/lib/profile";
 
-interface PersonJsonLdProps {
-  name?: string;
-  url?: string;
-  jobTitle?: string;
-  sameAs?: string[];
-}
+// ─── Person + ProfessionalService ────────────────────────────────────────────
 
-export function PersonJsonLd({
-  name = "Lukas Gabsi",
-  url = "https://gabsii.com",
-  jobTitle = "Freelance Full-Stack Developer",
-  sameAs = [
-    "https://www.linkedin.com/in/gabsii/",
-    "https://github.com/Gabsii/",
-    "https://www.instagram.com/not.gabsi/",
-    "https://x.com/G4bsi"
-  ]
-}: PersonJsonLdProps) {
+const SITE = "https://gabsii.com";
+const PERSON_ID = `${SITE}/#person`;
+const BUSINESS_ID = `${SITE}/#business`;
+
+// Keep in step with the visible stack lists: the markup must not claim more than the page.
+const KNOWS_ABOUT = [
+  "Spryker Commerce OS",
+  "Spryker B2B Commerce",
+  "Spryker Glue API",
+  "E-Commerce",
+  "PHP",
+  "Symfony",
+  "Laravel",
+  "MySQL",
+  "PostgreSQL",
+  "Elasticsearch",
+  "Redis",
+  "RabbitMQ",
+  "Docker",
+  "REST API",
+  "Fullstack Development",
+  "TypeScript",
+  "JavaScript",
+  "React",
+  "Next.js",
+  "Payload CMS",
+  "Headless Commerce",
+  "Technical SEO",
+  "AI-assisted software development",
+  "Agentic AI workflows",
+  "Claude Code",
+  "Model Context Protocol (MCP)",
+];
+
+const DACH = [
+  { "@type": "Country", name: "Austria" },
+  { "@type": "Country", name: "Germany" },
+  { "@type": "Country", name: "Switzerland" },
+];
+
+export function PersonJsonLd() {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Person",
-    name,
-    url,
-    jobTitle,
-    description: "Freelance full-stack developer based in Austria, building fast and accessible web products with React, Next.js, and TypeScript.",
-    sameAs,
-    address: {
-      "@type": "PostalAddress",
-      addressCountry: "AT",
-      addressRegion: "Vorarlberg"
-    },
-    knowsAbout: [
-      "Web Development",
-      "Full-Stack Development",
-      "React",
-      "Next.js",
-      "TypeScript",
-      "Payload CMS",
-      "Technical SEO",
-      "Tailwind CSS"
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": PERSON_ID,
+        name: "Lukas Gabsi",
+        alternateName: "Gabsii",
+        url: SITE,
+        image: `${SITE}/icon512_rounded.png`,
+        jobTitle: "Freelance Spryker & Fullstack Developer",
+        description:
+          "Certified Spryker developer and freelance full-stack engineer with 5+ years of experience in PHP, Symfony and e-commerce, plus React, Next.js and TypeScript. Remote across DACH, onsite in Vienna.",
+        sameAs: SAME_AS,
+        knowsAbout: KNOWS_ABOUT,
+        knowsLanguage: ["de", "en"],
+        hasCredential: {
+          "@type": "EducationalOccupationalCredential",
+          name: "Spryker Certified Developer",
+          credentialCategory: "certification",
+          recognizedBy: { "@type": "Organization", name: "Spryker Systems GmbH", url: "https://spryker.com" },
+        },
+        homeLocation: { "@type": "City", name: "Vienna", address: { "@type": "PostalAddress", addressLocality: "Vienna", addressCountry: "AT" } },
+        worksFor: { "@id": BUSINESS_ID },
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": BUSINESS_ID,
+        name: "Gabsii Digital System GmbH",
+        alternateName: "Gabsii",
+        url: SITE,
+        logo: `${SITE}/logo-blank-dark.svg`,
+        image: `${SITE}/icon512_rounded.png`,
+        email: "hello@gabsii.com",
+        founder: { "@id": PERSON_ID },
+        vatID: "ATU79914568",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "Herrengutgasse 18",
+          postalCode: "6923",
+          addressLocality: "Lauterach",
+          addressRegion: "Vorarlberg",
+          addressCountry: "AT",
+        },
+        areaServed: [...DACH, { "@type": "Place", name: "Remote (EU)" }],
+        knowsAbout: KNOWS_ABOUT,
+        knowsLanguage: ["de", "en"],
+        sameAs: SAME_AS,
+      },
     ],
-    worksFor: {
-      "@type": "Organization",
-      name: "Gabsii – Digital Innovation & Web Solutions",
-      url: "https://gabsii.com"
-    }
   };
 
   return (
@@ -244,47 +291,54 @@ interface ServiceItem {
 
 interface ServiceJsonLdProps {
   services: ServiceItem[];
+  url?: string;
 }
 
-/**
- * Emits one schema.org Service node per offering.
- * Wire in from the services page with resolved translation strings.
- */
-export function ServiceJsonLd({ services }: ServiceJsonLdProps) {
-  const provider = {
-    "@type": "Person",
-    name: "Lukas Gabsi",
-    url: "https://gabsii.com"
+export function ServiceJsonLd({ services, url = "https://gabsii.com/services" }: ServiceJsonLdProps) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": services.map((service) => ({
+      "@type": "Service",
+      name: service.name,
+      description: service.description,
+      serviceType: service.serviceType,
+      provider: { "@id": BUSINESS_ID },
+      areaServed: [...DACH, { "@type": "Place", name: "Remote (EU)" }],
+      url,
+    })),
   };
 
-  const nodes = services.map((service) => ({
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+    />
+  );
+}
+
+// ─── FAQPage ──────────────────────────────────────────────────────────────────
+
+interface FaqJsonLdProps {
+  items: { question: string; answer: string }[];
+}
+
+/** Only for questions whose answers are visible on the same page. */
+export function FaqJsonLd({ items }: FaqJsonLdProps) {
+  const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Service",
-    name: service.name,
-    description: service.description,
-    serviceType: service.serviceType,
-    provider,
-    // Remote work is worldwide, but the commercial intent sits in the DACH market
-    // the provider is actually based in — an unqualified "Worldwide" says neither.
-    areaServed: [
-      { "@type": "Country", name: "Austria" },
-      { "@type": "Country", name: "Germany" },
-      { "@type": "Country", name: "Switzerland" },
-      { "@type": "Place", name: "Worldwide" }
-    ],
-    url: "https://gabsii.com/services"
-  }));
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
 
   return (
-    <>
-      {nodes.map((node, i) => (
-        <script
-          key={i}
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(node) }}
-        />
-      ))}
-    </>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+    />
   );
 }
 

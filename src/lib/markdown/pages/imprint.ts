@@ -4,9 +4,6 @@ import { joinSections, type MarkdownDocument } from '../document'
 import { htmlToMarkdown, htmlToPlainText } from '../html-to-markdown'
 import { canonicalPath, type MarkdownLocale } from '../routes'
 
-const DESCRIPTION =
-  'Legal information and imprint for Gabsii — contact details, company information, and legal notices.'
-
 /** Field order mirrors the imprint page; `heading` fields render as `##`. */
 const FIELDS: { key: string; heading?: boolean }[] = [
   { key: 'intro' },
@@ -41,7 +38,7 @@ export async function buildImprintDocument(locale: MarkdownLocale): Promise<Mark
 
   return {
     title: htmlToPlainText(t.raw('title')) || 'Imprint',
-    description: DESCRIPTION,
+    description: (await getTranslations({ locale, namespace: 'Meta' }))('imprintDescription'),
     path: canonicalPath(locale, 'imprint'),
     locale,
     body: joinSections(...sections),
