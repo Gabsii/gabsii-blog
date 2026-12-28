@@ -1,4 +1,4 @@
-export const PROFILE_FACT_KEYS = ['role', 'experience', 'certification', 'workMode', 'languages', 'billing'] as const
+export const PROFILE_FACT_KEYS = ['role', 'experience', 'certification', 'workMode', 'languages', 'projects'] as const
 
 export const FREELANCE_PROFILES = [
   { name: 'freelancermap', url: 'https://www.freelancermap.at/profil/lukas-samir-gabsi' },

@@ -1,5 +1,4 @@
 import {
-  RiBuilding2Line,
   RiMapPinLine,
   RiTranslate2,
   RiVerifiedBadgeLine,
@@ -12,11 +11,10 @@ import { Link } from '@/i18n/navigation'
 import { getAvailability } from '@/lib/availability'
 import { cn } from '~/util/cn'
 
-const ICON_FACTS: { key: 'certification' | 'workMode' | 'languages' | 'billing'; Icon: RemixiconComponentType }[] = [
+const ICON_FACTS: { key: 'certification' | 'workMode' | 'languages'; Icon: RemixiconComponentType }[] = [
   { key: 'certification', Icon: RiVerifiedBadgeLine },
   { key: 'workMode', Icon: RiMapPinLine },
   { key: 'languages', Icon: RiTranslate2 },
-  { key: 'billing', Icon: RiBuilding2Line },
 ]
 
 const TILE = 'bg-primary p-6 lg:p-8 flex flex-col'
@@ -67,8 +65,7 @@ export default async function ProfileFacts(
         </div>
 
         {ICON_FACTS.map(({ key, Icon }) => (
-          // Full width on tablets, else an empty dark cell is left next to it.
-          <div key={key} className={cn(TILE, 'gap-4', key === 'billing' && 'md:col-span-2 lg:col-span-1')}>
+          <div key={key} className={cn(TILE, 'gap-4')}>
             <dt className={cn(LABEL, 'flex flex-col gap-4')}>
               <Icon aria-hidden="true" className="size-7 text-secondary" />
               {t(`${key}Label`)}
@@ -76,6 +73,15 @@ export default async function ProfileFacts(
             <dd className="font-piazzolla text-xl leading-snug">{t(key)}</dd>
           </div>
         ))}
+
+        {/* Full width on tablets, else an empty dark cell is left next to it. */}
+        <div className={cn(TILE, 'justify-between gap-6 md:col-span-2 lg:col-span-1')}>
+          <dt className={LABEL}>{t('projectsLabel')}</dt>
+          <dd>
+            <span className="block font-piazzolla font-light text-7xl lg:text-8xl leading-none">{t('projectsValue')}</span>
+            <span className="mt-2 block font-suisse font-light text-sm">{t('projectsCaption')}</span>
+          </dd>
+        </div>
 
         <div className={cn(TILE, 'md:col-span-2 lg:col-span-3 gap-4')}>
           <dt className={LABEL}>{t('stackLabel')}</dt>
