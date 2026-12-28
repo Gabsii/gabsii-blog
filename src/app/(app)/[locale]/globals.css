@@ -151,6 +151,17 @@
 .content {
   @apply font-suisse;
 
+  /* Payload wraps rich text in a div, so Typography's first/last-child resets
+     never reach the paragraphs. Without this every block keeps its outer
+     margins on top of the Section padding and the rhythm drifts. */
+  .payload-richtext > :first-child {
+    @apply mt-0 pt-0;
+  }
+
+  .payload-richtext > :last-child {
+    @apply mb-0 pb-0;
+  }
+
   h1 {
     @apply font-piazzolla font-bold text-4xl pt-5 pb-5;
   }

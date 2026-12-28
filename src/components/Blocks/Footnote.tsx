@@ -34,7 +34,7 @@ const Footnote = ({ block, className }: FootnoteProps) => {
   return (
     <aside
       className={cn(
-        'my-8 lg:my-12 group',
+        'group',
         className
       )}
     >

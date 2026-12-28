@@ -34,7 +34,7 @@ const Timeline = ({ block, className }: TimelineProps) => {
   if (!items?.length) return null;
 
   return (
-    <section className={cn('my-12 lg:my-20', className)} aria-label="Timeline">
+    <section className={className} aria-label="Timeline">
       <div className="relative">
         {/* Spine line */}
         <div

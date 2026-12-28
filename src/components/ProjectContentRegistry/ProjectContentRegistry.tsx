@@ -29,7 +29,7 @@ const registry = {
 }
 
 // These blocks bring no Section of their own. Wrap them so they share the
-// content width and side padding; their own margins handle the spacing.
+// content width, side padding and vertical rhythm as every other block.
 const unframed = new Set<string>([PullQuote.slug, Footnote.slug, MoodBoard.slug, Timeline.slug]);
 
 const ProjectContentRegistry = async ({ content, ...props }: Project) => {
@@ -48,7 +48,7 @@ const ProjectContentRegistry = async ({ content, ...props }: Project) => {
           const element = <Component key={block.id} block={block} {...props} />;
 
           return unframed.has(block.blockType)
-            ? <Section as="div" key={block.id} className="py-0 lg:py-0">{element}</Section>
+            ? <Section as="div" key={block.id}>{element}</Section>
             : element;
         })
       }

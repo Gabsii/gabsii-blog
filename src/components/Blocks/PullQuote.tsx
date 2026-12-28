@@ -24,7 +24,7 @@ const PullQuote = ({ block, className }: PullQuoteProps) => {
   return (
     <figure
       className={cn(
-        'my-12 lg:my-20 relative',
+        'relative',
         className
       )}
     >

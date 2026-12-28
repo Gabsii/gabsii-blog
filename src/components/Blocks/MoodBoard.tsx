@@ -38,7 +38,7 @@ const MoodBoard = ({ block, className }: MoodBoardProps) => {
   if (!mediaImages.length) return null;
 
   return (
-    <figure className={cn('my-12 lg:my-20', className)}>
+    <figure className={className}>
       <MoodBoardGrid items={mediaImages} />
     </figure>
   );
