@@ -12,7 +12,7 @@ export default function Section({ as = 'section', children, className, ...props 
   const Tag = as;
 
   return (
-    <Tag className={cn('py-6 px-4 lg:py-12 lg:px-12.5 max-w-1200 mx-auto', className)} {...props}>
+    <Tag className={cn('py-6 px-4 lg:py-12 lg:px-6 xl:px-0 max-w-1200 mx-auto', className)} {...props}>
       {children}
     </Tag>
   );

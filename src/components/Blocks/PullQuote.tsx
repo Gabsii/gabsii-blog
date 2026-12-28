@@ -31,12 +31,12 @@ const PullQuote = ({ block, className }: PullQuoteProps) => {
       {/* Decorative large quotation mark */}
       <span
         aria-hidden="true"
-        className="absolute -top-6 -left-2 font-piazzolla text-[8rem] leading-none text-secondary/10 select-none pointer-events-none"
+        className="absolute -top-3 left-3 lg:-top-5 lg:left-4 font-piazzolla text-[5rem] lg:text-[8rem] leading-none text-secondary/10 select-none pointer-events-none"
       >
         &ldquo;
       </span>
 
-      <blockquote className="relative pl-8 border-l-2 border-secondary">
+      <blockquote className="relative pl-14 lg:pl-20 border-l-2 border-secondary">
         <p
           className={cn(
             'font-piazzolla font-semibold text-2xl lg:text-4xl leading-tight text-secondary',
