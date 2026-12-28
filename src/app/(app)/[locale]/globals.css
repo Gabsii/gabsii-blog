@@ -162,6 +162,12 @@
     @apply mb-0 pb-0;
   }
 
+  /* Body text sits inset from the grid on desktop; headings stay on the
+     grid line and hang out to the left of it. */
+  .payload-richtext > :not(h1, h2, h3, h4) {
+    @apply lg:px-12.5;
+  }
+
   h1 {
     @apply font-piazzolla font-bold text-4xl pt-5 pb-5;
   }
