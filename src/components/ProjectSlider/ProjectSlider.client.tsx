@@ -262,7 +262,6 @@ const ProjectSlide = ({
           src={image?.url || ''}
           alt=""
           fill
-          priority={index < 2}
           sizes="100vw"
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
         />

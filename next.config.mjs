@@ -22,6 +22,10 @@ const SECURITY_HEADERS = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
+    // Cache optimized images for 31 days (Next 16 default: 4 hours). This cache
+    // can't be purged, which is fine here: Payload gives every upload a new
+    // filename, so a changed image gets a new URL.
+    minimumCacheTTL: 2678400,
     // Next 16 rejects local image URLs with a query string unless the exact
     // query is listed here. Payload's S3 storage appends `?prefix=<env>/media/`
     // (see the `prefix` in payload.config.ts), and a document keeps the prefix
