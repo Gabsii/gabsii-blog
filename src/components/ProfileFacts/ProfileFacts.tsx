@@ -33,7 +33,7 @@ export default async function ProfileFacts(
   ])
 
   return (
-    <Section className={cn('py-12 lg:py-16 lg:pl-0', className)} aria-labelledby="profile-facts-heading">
+    <Section className={cn('py-12 lg:py-16 lg:px-0', className)} aria-labelledby="profile-facts-heading">
       <h2 id="profile-facts-heading" className="font-suisse font-medium text-sm uppercase tracking-widest text-grey mb-8">
         {t('heading')}
       </h2>

@@ -32,19 +32,35 @@ const PostImage = ({ block, priority = false, className }: PostImageProps) => {
     return null;
   }
 
+  // The optimizer refuses SVG; vectors need no resizing anyway.
+  const isVector = image.mimeType === 'image/svg+xml';
+
   return (
     <Section className={className}>
-      <div className="relative w-full aspect-video overflow-hidden">
+      {isVector ? (
+        // Diagrams keep their own proportions: a 16:9 crop would either cut
+        // them or force empty space around them.
         <Image
           src={image.url}
           alt={image.alt || ''}
-          fill
+          width={image.width || 1600}
+          height={image.height || 900}
           priority={priority}
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 800px"
-          className="object-cover"
-          unoptimized={image.mimeType === 'image/svg+xml'}
+          unoptimized
+          className="w-full h-auto"
         />
-      </div>
+      ) : (
+        <div className="relative w-full aspect-video overflow-hidden">
+          <Image
+            src={image.url}
+            alt={image.alt || ''}
+            fill
+            priority={priority}
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 800px"
+            className="object-cover"
+          />
+        </div>
+      )}
       {image.alt && (
         <figcaption className="mt-3 text-center font-suisse text-sm text-grey">
           {image.alt}

@@ -107,7 +107,7 @@ export default async function SprykerFreelancer(
         </ul>
       </Section>
 
-      <Section className="pt-0 lg:pt-0 pb-16 lg:pb-24 lg:pl-0">
+      <Section className="pt-0 lg:pt-0 pb-16 lg:pb-24 lg:px-0">
         <h2 className="font-piazzolla font-light text-4xl lg:text-6xl mb-8">{t('ai.headline')}</h2>
         <p className="font-suisse font-light text-lg lg:text-xl max-w-3xl leading-relaxed mb-12">{t('ai.intro')}</p>
         <AiPipeline

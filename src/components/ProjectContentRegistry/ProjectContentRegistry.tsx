@@ -10,6 +10,7 @@ import { PullQuote } from "~/src/blocks/PullQuote/PullQuote";
 import { PostImage } from "~/src/blocks/PostImage/PostImage";
 import { ProcessSteps } from "~/src/blocks/ProcessSteps/ProcessSteps";
 import { FlowDiagram } from "~/src/blocks/FlowDiagram/FlowDiagram";
+import Section from "@/components/Atoms/Section";
 
 const defaulted = (promise: Promise<{ default: React.ComponentType<any> }>) => promise.then((module) => module.default);
 
@@ -27,6 +28,10 @@ const registry = {
   [FlowDiagram.slug]: () => defaulted(import('@/components/Blocks/FlowDiagram')),
 }
 
+// These blocks bring no Section of their own. Wrap them so they share the
+// content width and side padding; their own margins handle the spacing.
+const unframed = new Set<string>([PullQuote.slug, Footnote.slug, MoodBoard.slug, Timeline.slug]);
+
 const ProjectContentRegistry = async ({ content, ...props }: Project) => {
   return (
     <>
@@ -40,7 +45,11 @@ const ProjectContentRegistry = async ({ content, ...props }: Project) => {
 
           const Component = (await loadComponent());
 
-          return <Component key={block.id} block={block} {...props} />;
+          const element = <Component key={block.id} block={block} {...props} />;
+
+          return unframed.has(block.blockType)
+            ? <Section as="div" key={block.id} className="py-0 lg:py-0">{element}</Section>
+            : element;
         })
       }
     </>
