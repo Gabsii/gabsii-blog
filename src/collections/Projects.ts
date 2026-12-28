@@ -3,7 +3,6 @@ import type { CollectionConfig, OptionObject } from 'payload'
 import { revalidateSitemapAfterChange, revalidateSitemapAfterDelete } from '../lib/revalidateSitemap'
 
 import { AmbientColorWash } from '../blocks/AmbientColorWash/AmbientColorWash'
-import { FlowDiagram } from '../blocks/FlowDiagram/FlowDiagram'
 import { Footnote } from '../blocks/Footnote/Footnote'
 import { HardFacts } from '../blocks/HardFacts/HardFacts'
 import { MoodBoard } from '../blocks/MoodBoard/MoodBoard'
@@ -120,7 +119,6 @@ export const Projects: CollectionConfig = {
         Timeline,
         AmbientColorWash,
         ProcessSteps,
-        FlowDiagram,
       ],
     },
   ],

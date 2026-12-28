@@ -36,7 +36,7 @@ async function blockToMarkdown(block: ContentBlock): Promise<string> {
       return lexicalToMarkdown(block.text)
 
     case 'image':
-      return mediaMarkdown(block.image)
+      return mediaMarkdown(block.localizedImage || block.image)
 
     case 'pull-quote': {
       const attribution = [block.author, block.source].filter(Boolean).join(', ')
@@ -109,23 +109,6 @@ async function blockToMarkdown(block: ContentBlock): Promise<string> {
       )
 
       return [headingMarkdown(block.title, block.intro), steps.join('\n')].filter(Boolean).join('\n\n')
-    }
-
-    case 'flow-diagram': {
-      const nodes = block.nodes ?? []
-      const flow = nodes
-        .map((node, i) =>
-          i < nodes.length - 1 ? `**${node.label}** →${node.edgeLabel ? ` *${node.edgeLabel}* →` : ''}` : `**${node.label}**`,
-        )
-        .join(' ')
-      // Clamped like the component.
-      const aside = block.aside?.label && block.aside.attachTo ? nodes[Math.min(block.aside.attachTo, nodes.length) - 1] : undefined
-      const asideLine = aside
-        ? `**${block.aside!.label}** ⇢ **${aside.label}**${block.aside!.edgeLabel ? ` (*${block.aside!.edgeLabel}*)` : ''}`
-        : ''
-      const caption = block.caption?.trim() ? `*${block.caption.trim()}*` : ''
-
-      return [headingMarkdown(block.title, block.intro), flow, asideLine, caption].filter(Boolean).join('\n\n')
     }
 
     // Purely decorative — only its optional rich text carries meaning.

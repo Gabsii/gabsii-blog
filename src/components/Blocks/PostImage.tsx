@@ -2,9 +2,11 @@ import Image from 'next/image';
 import type { Media } from '~/payload-types';
 import { cn } from '~/util/cn';
 import Section from '../Atoms/Section';
+import ZoomableImage from './ZoomableImage';
 
 type PostImageBlock = {
   image: number | Media;
+  localizedImage?: number | Media | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'image';
@@ -26,7 +28,7 @@ type PostImageProps = {
  * - Desktop (>1024px): capped at 800px content width - loads ~800px image
  */
 const PostImage = ({ block, priority = false, className }: PostImageProps) => {
-  const image = block.image as Media;
+  const image = (block.localizedImage || block.image) as Media;
 
   if (!image?.url) {
     return null;
@@ -40,14 +42,12 @@ const PostImage = ({ block, priority = false, className }: PostImageProps) => {
       {isVector ? (
         // Diagrams keep their own proportions: a 16:9 crop would either cut
         // them or force empty space around them.
-        <Image
+        <ZoomableImage
           src={image.url}
           alt={image.alt || ''}
           width={image.width || 1600}
           height={image.height || 900}
           priority={priority}
-          unoptimized
-          className="w-full h-auto"
         />
       ) : (
         <div className="relative w-full aspect-video overflow-hidden">
