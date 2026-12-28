@@ -142,7 +142,7 @@ const Hero = ({ project, locale }: { project: Project; locale: string }) => {
   const dateTo = project.dateTo ? dateFormatter.format(new Date(project.dateTo)) : null;
 
   return (
-    <section className="mx-auto max-h-screen">
+    <section className="mx-auto">
       <div className="relative h-[50vh] lg:h-[65vh] max-h-162.5 w-full">
         <Image
           src={image?.url || ''}

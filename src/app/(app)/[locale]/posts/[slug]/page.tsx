@@ -151,7 +151,7 @@ const Hero = ({ post, locale }: { post: Post; locale: string }) => {
   const publishedAtFormatted = dateFormatter.format(new Date(post.publishedAt));
 
   return (
-    <section className="mx-auto max-h-screen">
+    <section className="mx-auto">
       <div className="relative">
         <PostHeroImage
           image={post.titleImage}
