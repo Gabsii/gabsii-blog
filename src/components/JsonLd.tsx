@@ -39,6 +39,17 @@ const KNOWS_ABOUT = [
   "Agentic AI workflows",
   "Claude Code",
   "Model Context Protocol (MCP)",
+  "FastMCP",
+  "Python",
+  "FastAPI",
+  "LLM integration",
+  "DevOps",
+  "CI/CD",
+  "GitHub Actions",
+  "Traefik",
+  "Ansible",
+  "Prometheus",
+  "Grafana",
 ];
 
 const DACH = [

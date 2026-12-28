@@ -124,7 +124,7 @@ export default async function SprykerFreelancer(
       <section className="bg-secondary text-primary">
         <Section as="div" className="py-16 lg:py-24">
           <h2 className="font-piazzolla font-light text-4xl lg:text-6xl mb-12">{t('stackHeadline')}</h2>
-          <dl className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+          <dl className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
             {STACK_KEYS.map((key) => (
               <div key={key}>
                 <dt className="font-suisse font-medium text-sm uppercase tracking-widest text-primary/60 mb-4">

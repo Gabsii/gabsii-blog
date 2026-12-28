@@ -190,7 +190,7 @@
     "availabilityLabel": "Availability",
     "profileLink": "Full Spryker freelancer profile",
     "stackLabel": "Core stack",
-    "stack": ["Spryker", "PHP 8", "Symfony", "Laravel", "MySQL / PostgreSQL", "Elasticsearch", "RabbitMQ", "REST API", "Docker", "TypeScript", "React", "Next.js"]
+    "stack": ["Spryker", "PHP 8", "Symfony", "Laravel", "Python / FastAPI", "MySQL / PostgreSQL", "Elasticsearch", "RabbitMQ", "REST API", "TypeScript", "React", "Next.js", "Docker", "Traefik", "Ansible", "GitHub Actions", "MCP"]
   },
   "Spryker": {
     "breadcrumb": "Spryker Freelancer",
@@ -260,15 +260,23 @@
       },
       "backend": {
         "label": "Backend",
-        "items": ["PHP 8", "Symfony", "MySQL / PostgreSQL", "Elasticsearch", "Redis", "RabbitMQ"]
+        "items": ["PHP 8", "Symfony", "Python / FastAPI", "MySQL / PostgreSQL", "Elasticsearch", "Redis", "RabbitMQ"]
       },
       "frontend": {
         "label": "Frontend",
         "items": ["TypeScript", "React", "Next.js", "Yves / Twig", "Tailwind CSS", "Payload CMS"]
       },
+      "ai": {
+        "label": "AI & MCP",
+        "items": ["MCP servers (FastMCP, MCP SDK)", "Claude Code & agentic workflows", "Anthropic & OpenAI APIs", "LLM features in web apps"]
+      },
       "infrastructure": {
-        "label": "Tooling",
-        "items": ["Docker / Spryker Docker SDK", "Git & CI pipelines", "PHPStan", "Codeception / PHPUnit", "Jira & Scrum"]
+        "label": "DevOps",
+        "items": ["Docker & Docker Compose", "Spryker Docker SDK", "Traefik", "Ansible", "GitHub Actions CI/CD", "Prometheus, Grafana, Loki"]
+      },
+      "quality": {
+        "label": "Quality & process",
+        "items": ["PHPStan", "Codeception / PHPUnit", "Architecture Sniffer", "Jira & Scrum"]
       }
     },
     "referenceLabel": "Reference project",

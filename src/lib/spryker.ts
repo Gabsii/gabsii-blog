@@ -1,7 +1,7 @@
 export const SPRYKER_PATH = '/spryker-freelancer'
 
 export const SPRYKER_OFFER_KEYS = ['development', 'upgrades', 'integrations', 'headless', 'performance', 'audit'] as const
-export const SPRYKER_STACK_KEYS = ['spryker', 'backend', 'frontend', 'infrastructure'] as const
+export const SPRYKER_STACK_KEYS = ['spryker', 'backend', 'frontend', 'ai', 'infrastructure', 'quality'] as const
 export const SPRYKER_AI_KEYS = ['context', 'agents', 'verification', 'quality'] as const
 export const SPRYKER_FAQ_KEYS = ['rate', 'remote', 'start', 'contract', 'agencies', 'team', 'ai'] as const
 
