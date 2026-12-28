@@ -15,9 +15,7 @@ import { Timeline } from '../blocks/Timeline/Timeline'
 
 export const Post: CollectionConfig = {
   slug: 'post',
-  access: {
-    create: () => true,
-  },
+  // No public `create`: the site lists every post, so anonymous writes would publish spam.
   fields: [
     {
       name: 'title',
