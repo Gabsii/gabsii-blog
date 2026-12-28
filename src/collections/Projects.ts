@@ -3,11 +3,13 @@ import type { CollectionConfig, OptionObject } from 'payload'
 import { revalidateSitemapAfterChange, revalidateSitemapAfterDelete } from '../lib/revalidateSitemap'
 
 import { AmbientColorWash } from '../blocks/AmbientColorWash/AmbientColorWash'
+import { FlowDiagram } from '../blocks/FlowDiagram/FlowDiagram'
 import { Footnote } from '../blocks/Footnote/Footnote'
 import { HardFacts } from '../blocks/HardFacts/HardFacts'
 import { MoodBoard } from '../blocks/MoodBoard/MoodBoard'
 import { PostImage } from '../blocks/PostImage/PostImage'
 import { PostParagraph } from '../blocks/PostParagraph/PostParagraph'
+import { ProcessSteps } from '../blocks/ProcessSteps/ProcessSteps'
 import { PullQuote } from '../blocks/PullQuote/PullQuote'
 import { SectionDivider } from '../blocks/SectionDivider/SectionDivider'
 import { Timeline } from '../blocks/Timeline/Timeline'
@@ -117,6 +119,8 @@ export const Projects: CollectionConfig = {
         MoodBoard,
         Timeline,
         AmbientColorWash,
+        ProcessSteps,
+        FlowDiagram,
       ],
     },
   ],

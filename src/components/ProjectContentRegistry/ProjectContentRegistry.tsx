@@ -8,6 +8,8 @@ import { Footnote } from "~/src/blocks/Footnote/Footnote";
 import { SectionDivider } from "~/src/blocks/SectionDivider/SectionDivider";
 import { PullQuote } from "~/src/blocks/PullQuote/PullQuote";
 import { PostImage } from "~/src/blocks/PostImage/PostImage";
+import { ProcessSteps } from "~/src/blocks/ProcessSteps/ProcessSteps";
+import { FlowDiagram } from "~/src/blocks/FlowDiagram/FlowDiagram";
 
 const defaulted = (promise: Promise<{ default: React.ComponentType<any> }>) => promise.then((module) => module.default);
 
@@ -21,6 +23,8 @@ const registry = {
   [MoodBoard.slug]: () => defaulted(import('@/components/Blocks/MoodBoard')),
   [Timeline.slug]: () => defaulted(import('@/components/Blocks/Timeline')),
   [AmbientColorWash.slug]: () => defaulted(import('@/components/Blocks/AmbientColorWash')),
+  [ProcessSteps.slug]: () => defaulted(import('@/components/Blocks/ProcessSteps')),
+  [FlowDiagram.slug]: () => defaulted(import('@/components/Blocks/FlowDiagram')),
 }
 
 const ProjectContentRegistry = async ({ content, ...props }: Project) => {

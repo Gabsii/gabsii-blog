@@ -22,6 +22,10 @@ function mediaMarkdown(value: number | Media | null | undefined, caption?: strin
   return caption?.trim() ? `${image}\n\n*${caption.trim()}*` : image
 }
 
+function headingMarkdown(title?: string | null, intro?: string | null): string {
+  return [title?.trim() && `### ${title.trim()}`, intro?.trim()].filter(Boolean).join('\n\n')
+}
+
 function coordinates(latitude: number, longitude: number): string {
   return `${latitude}, ${longitude}`
 }
@@ -91,6 +95,37 @@ async function blockToMarkdown(block: ContentBlock): Promise<string> {
         .join('\n')
 
       return block.title ? `## ${block.title}\n\n${list}` : list
+    }
+
+    case 'process-steps': {
+      const steps = (block.steps ?? []).map(
+        (step, i) => {
+          const lines = (step.detail ?? '').split('\n').map((line) => line.trim()).filter(Boolean)
+
+          if (lines.length > 1) return `${i + 1}. **${step.title}**\n${lines.map((line) => `   - ${line}`).join('\n')}`
+
+          return `${i + 1}. **${step.title}**${lines[0] ? ` — ${lines[0]}` : ''}`
+        },
+      )
+
+      return [headingMarkdown(block.title, block.intro), steps.join('\n')].filter(Boolean).join('\n\n')
+    }
+
+    case 'flow-diagram': {
+      const nodes = block.nodes ?? []
+      const flow = nodes
+        .map((node, i) =>
+          i < nodes.length - 1 ? `**${node.label}** →${node.edgeLabel ? ` *${node.edgeLabel}* →` : ''}` : `**${node.label}**`,
+        )
+        .join(' ')
+      // Clamped like the component.
+      const aside = block.aside?.label && block.aside.attachTo ? nodes[Math.min(block.aside.attachTo, nodes.length) - 1] : undefined
+      const asideLine = aside
+        ? `**${block.aside!.label}** ⇢ **${aside.label}**${block.aside!.edgeLabel ? ` (*${block.aside!.edgeLabel}*)` : ''}`
+        : ''
+      const caption = block.caption?.trim() ? `*${block.caption.trim()}*` : ''
+
+      return [headingMarkdown(block.title, block.intro), flow, asideLine, caption].filter(Boolean).join('\n\n')
     }
 
     // Purely decorative — only its optional rich text carries meaning.

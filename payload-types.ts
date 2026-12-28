@@ -311,6 +311,37 @@ export interface Project {
         blockName?: string | null;
         blockType: 'color-wash';
       }
+    | {
+        title?: string | null;
+        intro?: string | null;
+        steps: {
+          title: string;
+          detail?: string | null;
+          id?: string | null;
+        }[];
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'process-steps';
+      }
+    | {
+        title?: string | null;
+        intro?: string | null;
+        nodes: {
+          label: string;
+          edgeLabel?: string | null;
+          emphasis?: boolean | null;
+          id?: string | null;
+        }[];
+        aside?: {
+          label?: string | null;
+          edgeLabel?: string | null;
+          attachTo?: number | null;
+        };
+        caption?: string | null;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'flow-diagram';
+      }
   )[];
   updatedAt: string;
   createdAt: string;
@@ -719,6 +750,45 @@ export interface ProjectsSelect<T extends boolean = true> {
               color?: T;
               text?: T;
               align?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'process-steps'?:
+          | T
+          | {
+              title?: T;
+              intro?: T;
+              steps?:
+                | T
+                | {
+                    title?: T;
+                    detail?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        'flow-diagram'?:
+          | T
+          | {
+              title?: T;
+              intro?: T;
+              nodes?:
+                | T
+                | {
+                    label?: T;
+                    edgeLabel?: T;
+                    emphasis?: T;
+                    id?: T;
+                  };
+              aside?:
+                | T
+                | {
+                    label?: T;
+                    edgeLabel?: T;
+                    attachTo?: T;
+                  };
+              caption?: T;
               id?: T;
               blockName?: T;
             };

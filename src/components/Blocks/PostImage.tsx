@@ -42,6 +42,7 @@ const PostImage = ({ block, priority = false, className }: PostImageProps) => {
           priority={priority}
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 800px"
           className="object-cover"
+          unoptimized={image.mimeType === 'image/svg+xml'}
         />
       </div>
       {image.alt && (
