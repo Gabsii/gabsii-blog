@@ -316,5 +316,11 @@
     },
     "ctaHeadline": "Spryker-Projekt geplant?",
     "ctaSubheadline": "Schicken Sie mir Stack, Laufzeit und Startdatum. Ich melde mich mit Verfügbarkeit und Satz."
+  },
+  "ImageZoom": {
+    "open": "In voller Größe ansehen",
+    "enlarge": "Vergrößern",
+    "fit": "An Bildschirm anpassen",
+    "close": "Schließen"
   }
 }

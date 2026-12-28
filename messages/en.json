@@ -316,5 +316,11 @@
     },
     "ctaHeadline": "Have a Spryker project?",
     "ctaSubheadline": "Send me the stack, duration and start date. I will reply with my availability and rate."
+  },
+  "ImageZoom": {
+    "open": "View full size",
+    "enlarge": "Enlarge",
+    "fit": "Fit to screen",
+    "close": "Close"
   }
 }
