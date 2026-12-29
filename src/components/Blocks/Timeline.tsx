@@ -61,7 +61,17 @@ const Timeline = ({ block, className }: TimelineProps) => {
                   i > 0 && 'lg:-mt-10'
                 )}
               >
-                {/* Node dot */}
+                {/* Line from the spine to the card, level with the marker. It
+                    runs on under the card, so no gap opens when the card lifts. */}
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'absolute top-6 left-5 h-0.5 w-9 bg-secondary lg:w-16',
+                    isEven ? 'lg:left-[calc(50%-4rem)]' : 'lg:left-1/2'
+                  )}
+                />
+
+                {/* Node marker */}
                 <div
                   className={cn(
                     'absolute z-10 top-[17px] left-5 -translate-x-1/2',
@@ -132,9 +142,7 @@ const TimelineContent = ({
   <div
     className={cn(
       'hard-lift relative w-full max-w-md border-2 border-secondary bg-primary p-5',
-      // A short line from the card to the spine, level with the marker.
-      'before:absolute before:top-6 before:h-0.5 before:bg-secondary before:w-7 before:-left-[30px] lg:before:w-14',
-      align === 'right' ? 'lg:text-right lg:before:left-auto lg:before:-right-[58px]' : 'text-left lg:before:-left-[58px]'
+      align === 'right' ? 'lg:text-right' : 'text-left'
     )}
   >
     <time className="inline-block bg-secondary px-2 py-0.5 font-suisse font-medium text-xs tracking-widest uppercase text-primary mb-3">
