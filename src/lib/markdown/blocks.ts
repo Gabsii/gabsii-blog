@@ -111,6 +111,9 @@ async function blockToMarkdown(block: ContentBlock): Promise<string> {
       return [headingMarkdown(block.title, block.intro), steps.join('\n')].filter(Boolean).join('\n\n')
     }
 
+    case 'github-repo':
+      return `[${block.repo} on GitHub](https://github.com/${block.repo})${block.description ? `: ${block.description}` : ''}`
+
     // Purely decorative — only its optional rich text carries meaning.
     case 'color-wash':
       return lexicalToMarkdown(block.text)

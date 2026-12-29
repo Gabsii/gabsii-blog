@@ -9,6 +9,7 @@ import { MoodBoard } from '../blocks/MoodBoard/MoodBoard'
 import { PostImage } from '../blocks/PostImage/PostImage'
 import { PostParagraph } from '../blocks/PostParagraph/PostParagraph'
 import { ProcessSteps } from '../blocks/ProcessSteps/ProcessSteps'
+import { GithubRepo } from '../blocks/GithubRepo/GithubRepo'
 import { PullQuote } from '../blocks/PullQuote/PullQuote'
 import { SectionDivider } from '../blocks/SectionDivider/SectionDivider'
 import { Timeline } from '../blocks/Timeline/Timeline'
@@ -119,6 +120,7 @@ export const Projects: CollectionConfig = {
         Timeline,
         AmbientColorWash,
         ProcessSteps,
+        GithubRepo,
       ],
     },
   ],

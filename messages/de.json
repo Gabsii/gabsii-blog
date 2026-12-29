@@ -322,5 +322,12 @@
     "enlarge": "Vergrößern",
     "fit": "An Bildschirm anpassen",
     "close": "Schließen"
+  },
+  "GithubRepo": {
+    "view": "Auf GitHub ansehen",
+    "installs": "{count} Installationen auf Packagist",
+    "commits": "{mine} von {total} Commits von mir",
+    "stars": "{count, plural, one {# Stern} other {# Sterne}}",
+    "forks": "{count, plural, one {# Fork} other {# Forks}}"
   }
 }

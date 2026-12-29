@@ -324,6 +324,15 @@ export interface Project {
         blockName?: string | null;
         blockType: 'process-steps';
       }
+    | {
+        repo: string;
+        description?: string | null;
+        packagist?: string | null;
+        contributor?: string | null;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'github-repo';
+      }
   )[];
   updatedAt: string;
   createdAt: string;
@@ -749,6 +758,16 @@ export interface ProjectsSelect<T extends boolean = true> {
                     detail?: T;
                     id?: T;
                   };
+              id?: T;
+              blockName?: T;
+            };
+        'github-repo'?:
+          | T
+          | {
+              repo?: T;
+              description?: T;
+              packagist?: T;
+              contributor?: T;
               id?: T;
               blockName?: T;
             };

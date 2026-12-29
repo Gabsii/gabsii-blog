@@ -9,6 +9,7 @@ import { SectionDivider } from "~/src/blocks/SectionDivider/SectionDivider";
 import { PullQuote } from "~/src/blocks/PullQuote/PullQuote";
 import { PostImage } from "~/src/blocks/PostImage/PostImage";
 import { ProcessSteps } from "~/src/blocks/ProcessSteps/ProcessSteps";
+import { GithubRepo } from "~/src/blocks/GithubRepo/GithubRepo";
 import Section from "@/components/Atoms/Section";
 
 const defaulted = (promise: Promise<{ default: React.ComponentType<any> }>) => promise.then((module) => module.default);
@@ -24,6 +25,7 @@ const registry = {
   [Timeline.slug]: () => defaulted(import('@/components/Blocks/Timeline')),
   [AmbientColorWash.slug]: () => defaulted(import('@/components/Blocks/AmbientColorWash')),
   [ProcessSteps.slug]: () => defaulted(import('@/components/Blocks/ProcessSteps')),
+  [GithubRepo.slug]: () => defaulted(import('@/components/Blocks/GithubRepo')),
 }
 
 // These blocks bring no Section of their own. Wrap them so they share the
