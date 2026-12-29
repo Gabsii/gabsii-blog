@@ -47,7 +47,7 @@ const Timeline = ({ block, className }: TimelineProps) => {
           aria-hidden="true"
         />
 
-        <ol className="relative space-y-10 lg:space-y-0">
+        <ol className="relative space-y-10 lg:space-y-6">
           {items.map((item, i) => {
             const isEven = i % 2 === 0;
             const image = item.image as Media | null | undefined;
@@ -57,10 +57,7 @@ const Timeline = ({ block, className }: TimelineProps) => {
                 key={item.id ?? i}
                 className={cn(
                   'relative lg:grid lg:grid-cols-2 lg:gap-12',
-                  'pl-14 lg:pl-0',
-                  // Entries alternate sides, so each can start beside the
-                  // previous one instead of below it.
-                  i > 0 && 'lg:-mt-6'
+                  'pl-14 lg:pl-0'
                 )}
               >
                 {/* Node dot */}
