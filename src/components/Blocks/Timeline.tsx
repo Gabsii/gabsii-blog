@@ -57,7 +57,10 @@ const Timeline = ({ block, className }: TimelineProps) => {
                 key={item.id ?? i}
                 className={cn(
                   'relative lg:grid lg:grid-cols-2 lg:gap-12',
-                  'pl-14 lg:pl-0'
+                  'pl-14 lg:pl-0',
+                  // Entries alternate sides, so each can start beside the
+                  // previous one instead of below it.
+                  i > 0 && 'lg:-mt-6'
                 )}
               >
                 {/* Node dot */}
@@ -66,8 +69,8 @@ const Timeline = ({ block, className }: TimelineProps) => {
                     'absolute z-10',
                     // Mobile: on the left spine
                     'left-[14px] top-1 lg:left-auto',
-                    // Desktop: centered on spine
-                    'lg:top-1/2 lg:-translate-y-1/2 lg:left-1/2 lg:-translate-x-1/2'
+                    // Desktop: on the spine, level with the date
+                    'lg:top-1 lg:left-1/2 lg:-translate-x-1/2'
                   )}
                   aria-hidden="true"
                 >
@@ -94,7 +97,7 @@ const Timeline = ({ block, className }: TimelineProps) => {
                 <div
                   className={cn(
                     'hidden lg:flex lg:flex-col',
-                    isEven ? 'lg:items-start lg:pl-8' : 'lg:items-end lg:pr-8 lg:text-right'
+                    'lg:items-start lg:pl-8'
                   )}
                 >
                   {isEven ? (
@@ -102,7 +105,7 @@ const Timeline = ({ block, className }: TimelineProps) => {
                       <TimelineImage image={image} />
                     ) : null
                   ) : (
-                    <TimelineContent item={item} align="right" />
+                    <TimelineContent item={item} align="left" />
                   )}
                 </div>
 
@@ -131,7 +134,7 @@ const TimelineContent = ({
   item: TimelineItem;
   align: 'left' | 'right';
 }) => (
-  <div className={cn('max-w-xs', align === 'right' ? 'text-right' : 'text-left')}>
+  <div className={cn('max-w-sm', align === 'right' ? 'text-right' : 'text-left')}>
     <time className="inline-block font-suisse text-xs tracking-widest uppercase text-grey mb-2">
       {item.date}
     </time>
