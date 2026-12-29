@@ -182,7 +182,7 @@ const ExpandingSlide = ({
     const top = lerp(HIDDEN.top, CARD.top, a) * f;
     const bottom = lerp(HIDDEN.bottom, CARD.bottom, a) * f;
     const x = `calc((50% - ${CARD_HALF_WIDTH} * ${a}) * ${f})`;
-    return `inset(${top}% ${x} ${bottom}% ${x} round ${20 * f}px)`;
+    return `inset(${top}% ${x} ${bottom}% ${x})`;
   });
 
   // The image settles from a zoomed-in crop as the card grows.
