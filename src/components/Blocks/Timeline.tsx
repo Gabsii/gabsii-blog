@@ -23,11 +23,9 @@ type TimelineProps = {
 };
 
 /**
- * Timeline block — vertical chronological narrative.
- *
- * Alternating left/right layout on desktop, single-column on mobile.
- * Each entry has a date pill, title, description, and optional image.
- * The central spine line grows visually as entries are read.
+ * Timeline block: bordered cards on a spine, alternating sides on desktop
+ * and in one column on mobile. Each card has a date label, title,
+ * description and an optional image.
  */
 const Timeline = ({ block, className }: TimelineProps) => {
   const { items } = block;
@@ -38,16 +36,16 @@ const Timeline = ({ block, className }: TimelineProps) => {
       <div className="relative">
         {/* Spine line */}
         <div
-          className="hidden lg:block absolute left-1/2 top-0 bottom-0 w-px bg-secondary/15 -translate-x-1/2"
+          className="hidden lg:block absolute left-1/2 top-0 bottom-0 w-0.5 bg-secondary -translate-x-1/2"
           aria-hidden="true"
         />
         {/* Mobile spine */}
         <div
-          className="lg:hidden absolute left-5 top-0 bottom-0 w-px bg-secondary/15"
+          className="lg:hidden absolute left-5 top-0 bottom-0 w-0.5 bg-secondary -translate-x-1/2"
           aria-hidden="true"
         />
 
-        <ol className="relative space-y-10 lg:space-y-6">
+        <ol className="relative space-y-6 lg:space-y-0">
           {items.map((item, i) => {
             const isEven = i % 2 === 0;
             const image = item.image as Media | null | undefined;
@@ -57,21 +55,21 @@ const Timeline = ({ block, className }: TimelineProps) => {
                 key={item.id ?? i}
                 className={cn(
                   'relative lg:grid lg:grid-cols-2 lg:gap-12',
-                  'pl-14 lg:pl-0'
+                  'pl-12 lg:pl-0',
+                  // Cards alternate sides, so each starts beside the end of
+                  // the one before.
+                  i > 0 && 'lg:-mt-10'
                 )}
               >
                 {/* Node dot */}
                 <div
                   className={cn(
-                    'absolute z-10',
-                    // Mobile: on the left spine
-                    'left-[14px] top-1 lg:left-auto',
-                    // Desktop: on the spine, level with the date
-                    'lg:top-1 lg:left-1/2 lg:-translate-x-1/2'
+                    'absolute z-10 top-[17px] left-5 -translate-x-1/2',
+                    'lg:left-1/2'
                   )}
                   aria-hidden="true"
                 >
-                  <span className="flex items-center justify-center w-3 h-3 rounded-full bg-secondary ring-4 ring-primary" />
+                  <span className="block w-4 h-4 border-2 border-secondary bg-primary rotate-45" />
                 </div>
 
                 {/* Left cell (desktop) — even items: content; odd items: image/spacer */}
@@ -131,8 +129,15 @@ const TimelineContent = ({
   item: TimelineItem;
   align: 'left' | 'right';
 }) => (
-  <div className={cn('max-w-sm', align === 'right' ? 'text-right' : 'text-left')}>
-    <time className="inline-block font-suisse text-xs tracking-widest uppercase text-grey mb-2">
+  <div
+    className={cn(
+      'hard-lift relative w-full max-w-md border-2 border-secondary bg-primary p-5',
+      // A short line from the card to the spine, level with the marker.
+      'before:absolute before:top-6 before:h-0.5 before:bg-secondary before:w-7 before:-left-[30px] lg:before:w-14',
+      align === 'right' ? 'lg:text-right lg:before:left-auto lg:before:-right-[58px]' : 'text-left lg:before:-left-[58px]'
+    )}
+  >
+    <time className="inline-block bg-secondary px-2 py-0.5 font-suisse font-medium text-xs tracking-widest uppercase text-primary mb-3">
       {item.date}
     </time>
     <h3 className="font-piazzolla font-semibold text-xl text-secondary leading-tight">
@@ -147,7 +152,7 @@ const TimelineContent = ({
 );
 
 const TimelineImage = ({ image }: { image: Media }) => (
-  <div className="relative w-full max-w-xs aspect-video overflow-hidden">
+  <div className="relative w-full max-w-xs aspect-video overflow-hidden border-2 border-secondary">
     <Image
       src={image.url!}
       alt={image.alt || ''}
