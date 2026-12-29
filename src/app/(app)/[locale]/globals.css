@@ -217,3 +217,36 @@
     @apply border;
   }
 }
+
+/* The lift of Atoms/Button: up and right on hover, leaving a hard shadow.
+   Open panels stay lifted. */
+@utility hard-lift {
+  transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+  &:hover,
+  &:focus-visible,
+  &:has(:focus-visible),
+  &[open],
+  &[data-open='true'] {
+    transform: translate(4px, -4px);
+    box-shadow: -4px 4px 0 0 var(--color-secondary);
+  }
+  &:active {
+    transform: none;
+    box-shadow: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+@utility group-hard-lift {
+  transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+  :where(.group):hover &,
+  :where(.group):focus-visible & {
+    transform: translate(4px, -4px);
+    box-shadow: -4px 4px 0 0 var(--color-secondary);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}

@@ -157,14 +157,14 @@ export default async function SprykerFreelancer(
 
       <Section className="py-16 lg:py-24">
         <h2 className="font-piazzolla font-light text-4xl lg:text-6xl mb-12">{t('faqHeadline')}</h2>
-        <div className="border-t-2 border-secondary">
+        <div className="flex flex-col gap-4">
           {faqs.map((faq) => (
-            <details key={faq.question} className="group border-b border-secondary/20">
-              <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden py-6 flex justify-between gap-6 font-suisse font-medium text-lg">
+            <details key={faq.question} className="group hard-lift border-2 border-secondary bg-primary">
+              <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden px-5 py-4 flex items-center justify-between gap-6 font-suisse font-medium text-lg transition-colors duration-150 group-open:bg-secondary group-open:text-primary">
                 <h3>{faq.question}</h3>
-                <span aria-hidden="true" className="text-grey transition-transform group-open:rotate-45">+</span>
+                <span aria-hidden="true" className="text-2xl leading-none transition-transform group-open:rotate-45">+</span>
               </summary>
-              <p className="pb-6 font-suisse font-light leading-relaxed max-w-3xl">{faq.answer}</p>
+              <p className="border-t-2 border-secondary px-5 py-5 font-suisse font-light leading-relaxed">{faq.answer}</p>
             </details>
           ))}
         </div>

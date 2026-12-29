@@ -21,11 +21,9 @@ type MoodBoardProps = {
 };
 
 /**
- * Mood board grid — asymmetric editorial photo collage.
- *
- * Images are arranged in a CSS grid with varied sizes and subtle
- * rotations, creating a pinboard / scrapbook aesthetic. Supports
- * 1–8 images with an adaptive layout strategy.
+ * Mood board: images in an asymmetric grid, framed and lifting like the
+ * buttons. Captions sit in a strip below each image instead of over it.
+ * Supports 1–8 images.
  */
 const MoodBoard = ({ block, className }: MoodBoardProps) => {
   const { images } = block;
@@ -46,11 +44,10 @@ const MoodBoard = ({ block, className }: MoodBoardProps) => {
 
 type GridItem = { media: Media; caption?: string | null };
 
-const ROTATIONS = ['-rotate-1', 'rotate-1', '-rotate-[0.5deg]', 'rotate-[0.5deg]', 'rotate-0', '-rotate-[1.5deg]', 'rotate-[1.5deg]', 'rotate-0'];
 const SPANS: Record<number, string[]> = {
   1: ['col-span-2 row-span-2'],
   2: ['col-span-1 row-span-2', 'col-span-1 row-span-2'],
-  3: ['col-span-2 row-span-1', 'col-span-1 row-span-2', 'col-span-1 row-span-1'],
+  3: ['col-span-2 row-span-1', 'col-span-1 row-span-2', 'col-span-1 row-span-2 lg:col-span-2 lg:row-span-1'],
   4: ['col-span-1 row-span-2', 'col-span-1 row-span-1', 'col-span-1 row-span-1', 'col-span-1 row-span-2'],
   5: ['col-span-2 row-span-1', 'col-span-1 row-span-1', 'col-span-1 row-span-2', 'col-span-1 row-span-1', 'col-span-1 row-span-1'],
   6: ['col-span-1 row-span-2', 'col-span-1 row-span-1', 'col-span-1 row-span-1', 'col-span-1 row-span-1', 'col-span-1 row-span-2', 'col-span-1 row-span-1'],
@@ -64,31 +61,30 @@ const MoodBoardGrid = ({ items }: { items: GridItem[] }) => {
 
   return (
     <div
-      className="grid grid-cols-2 lg:grid-cols-3 gap-2 lg:gap-3 auto-rows-[180px] lg:auto-rows-[220px]"
+      className="grid grid-cols-2 lg:grid-cols-3 gap-3 lg:gap-4 auto-rows-[200px] lg:auto-rows-[240px]"
       aria-label="Photo mood board"
     >
       {items.slice(0, count).map((item, i) => (
         <div
           key={item.media.id ?? i}
           className={cn(
-            'relative overflow-hidden',
-            spans[i] ?? 'col-span-1 row-span-1',
-            ROTATIONS[i % ROTATIONS.length],
-            'transition-transform duration-500 hover:rotate-0 hover:scale-[1.02]',
-            'shadow-sm hover:shadow-md'
+            'hard-lift flex flex-col overflow-hidden border-2 border-secondary bg-primary',
+            spans[i] ?? 'col-span-1 row-span-1'
           )}
         >
-          <Image
-            src={item.media.url!}
-            alt={item.media.alt || item.caption || ''}
-            fill
-            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 300px"
-            className="object-cover"
-          />
+          <div className="relative flex-1 min-h-0">
+            <Image
+              src={item.media.url!}
+              alt={item.media.alt || item.caption || ''}
+              fill
+              sizes="(max-width: 1024px) 50vw, 400px"
+              className="object-cover object-top"
+            />
+          </div>
           {item.caption && (
-            <div className="absolute bottom-0 left-0 right-0 bg-linear-to-t from-black/60 to-transparent px-3 py-2">
-              <p className="font-suisse text-xs text-white/90">{item.caption}</p>
-            </div>
+            <p className="shrink-0 border-t-2 border-secondary px-3 py-2 font-suisse font-medium text-xs leading-snug">
+              {item.caption}
+            </p>
           )}
         </div>
       ))}

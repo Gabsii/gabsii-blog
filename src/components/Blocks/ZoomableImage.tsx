@@ -4,6 +4,7 @@ import { useRef, useState } from 'react';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { RiCloseLine, RiZoomInLine, RiZoomOutLine } from '@remixicon/react';
+import Button from '~/src/components/Atoms/Button';
 
 type ZoomableImageProps = {
   src: string;
@@ -38,9 +39,11 @@ const ZoomableImage = ({ src, alt, width, height, priority }: ZoomableImageProps
         className="group block w-full cursor-zoom-in text-left"
       >
         <Image src={src} alt={alt} width={width} height={height} priority={priority} unoptimized className="w-full h-auto" />
-        <span className="mt-2 flex items-center justify-end gap-1.5 font-suisse text-xs text-grey group-hover:text-secondary">
-          <RiZoomInLine size={14} aria-hidden="true" />
-          {t('open')}
+        <span className="mt-3 flex justify-end">
+          <span className="group-hard-lift inline-flex items-center gap-1.5 border-2 border-secondary bg-primary px-3 py-1.5 font-suisse font-medium uppercase text-xs">
+            <RiZoomInLine size={14} aria-hidden="true" />
+            {t('open')}
+          </span>
         </span>
       </button>
 
@@ -53,23 +56,28 @@ const ZoomableImage = ({ src, alt, width, height, priority }: ZoomableImageProps
         className="m-0 h-dvh max-h-none w-dvw max-w-none bg-primary p-0 text-secondary backdrop:bg-black/60"
       >
         <div className="flex h-full flex-col">
-          <div className="flex items-center justify-end gap-2 border-b border-secondary/15 p-2">
-            <button
+          <div className="flex items-center justify-end gap-3 border-b-2 border-secondary p-3">
+            <Button
               type="button"
+              variant="small"
+              isInverted
+              wrapperClassName="w-auto h-10"
+              className="gap-1.5"
               onClick={() => setEnlarged((value) => !value)}
-              className="inline-flex min-h-11 items-center gap-1.5 px-3 font-suisse text-sm"
             >
-              {enlarged ? <RiZoomOutLine size={18} aria-hidden="true" /> : <RiZoomInLine size={18} aria-hidden="true" />}
+              {enlarged ? <RiZoomOutLine size={16} aria-hidden="true" /> : <RiZoomInLine size={16} aria-hidden="true" />}
               {enlarged ? t('fit') : t('enlarge')}
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
+              variant="small"
+              wrapperClassName="w-auto h-10"
+              className="gap-1.5"
               onClick={() => dialogRef.current?.close()}
-              className="inline-flex min-h-11 items-center gap-1.5 px-3 font-suisse text-sm"
             >
-              <RiCloseLine size={18} aria-hidden="true" />
+              <RiCloseLine size={16} aria-hidden="true" />
               {t('close')}
-            </button>
+            </Button>
           </div>
           <div className="flex-1 overflow-auto overscroll-contain">
             <Image
